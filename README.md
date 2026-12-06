@@ -1,0 +1,41 @@
+# 恒压充电（cvchg · realme GT7）
+
+面向 **realme GT7（RMX6688 / 天玑 9400+ / 单电芯）** 的恒压充电控制模块，KernelSU / Magisk 刷入。
+
+[![Release](https://img.shields.io/github/v/release/S1uQu/realme-gt7-cvchg?style=flat-square&label=Release)](https://github.com/S1uQu/realme-gt7-cvchg/releases)
+[![Device](https://img.shields.io/badge/Device-realme%20GT7%20(RMX6688)-3DDC84?style=flat-square)](https://github.com/S1uQu/realme-gt7-cvchg)
+[![Root](https://img.shields.io/badge/Root-KernelSU%20%7C%20Magisk-orange?style=flat-square)](https://github.com/S1uQu/realme-gt7-cvchg)
+[![License](https://img.shields.io/badge/License-GPL--2.0-green?style=flat-square)](LICENSE)
+
+> 本仓库为**二次修改适配**（非原创）：在原项目 [aapplle/op13-cvchg](https://github.com/aapplle/op13-cvchg) 的基础上移植到 realme GT7，遵循 GPL-2.0。
+
+## 能做什么
+
+- 接管 **UFCS / PPS** 快充，恒压控流 + 闭环温控
+- **SVOOC / PD** 交还原厂，不干扰日常快充
+- 温度保护、过压红线锁存、满充自动复充
+- 充电曲线记录 + WebUI（总览 / 调参 / 诊断）
+
+## 适配机型
+
+- **realme GT7（RMX6688，内核 6.6.118）**。其它机型请勿刷入。
+
+## 安装
+
+1. 到 [Releases](https://github.com/S1uQu/realme-gt7-cvchg/releases) 下载 `cvchg-gt7.zip`
+2. 用 KernelSU / Magisk 管理器刷入 → 重启
+3. 打开模块 WebUI 的「总览 / 调参」查看状态
+
+## 注意
+
+- 会加载内核模块并接管充电，存在风险，**刷机自负**。
+- 建议先用默认参数，确认稳定后再微调。
+
+## 更新日志
+
+- **v1.24.5-gt7.3**：适配 realme GT7 单电芯；修正功率显示、型号与日志等。
+
+## 致谢 / 许可
+
+- 原项目：[aapplle/op13-cvchg](https://github.com/aapplle/op13-cvchg)（作者 aapplle / 枫落1911）
+- 本项目沿用 **GPL-2.0**，版权归原作者所有，详见 [LICENSE](LICENSE)。

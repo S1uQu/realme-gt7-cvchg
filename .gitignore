@@ -1,0 +1,11 @@
+# === 私有/大体积设备二进制(不入库) ===
+reports/allmods/
+reports/mods/
+reports/*.ko
+reports/*.tar.xz
+reports/*.gz
+kt/config.gz
+# === 构建/打包中间物 ===
+build/_build_*/
+产物/*.zip
+*.logkt/*.ko
