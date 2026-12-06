@@ -1,0 +1,7 @@
+id=cvchg
+name=GT7 恒压充电
+version=v1.24.5-gt7.3
+versionCode=9103
+author=宿曲
+description=realme GT7 单电芯：恒压控流 / 温控 / 充电曲线（二改适配）
+updateJson=
