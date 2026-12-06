@@ -1,0 +1,14 @@
+把 realme GT7(RMX6688) 的内核源码包放到这个 kt 目录，然后告诉 lead 文件路径。
+
+必须匹配的版本（本机实测）：
+  model           = RMX6688  (device RE602AL1, 品牌 realme)
+  平台            = mt6991  (MediaTek 天玑9400 系)
+  系统            = Android 17 / sdk 37 / realme UI(oplusrom) V17.0.0
+  build.display.id= RMX6688_17.0.1.200(CN01)
+  OTA 版本        = RMX6688_11.F.11_2110_202611111652
+  incremental     = V.1a880ec_c6b77e_c66eee
+  内核            = 6.6.118-android15-8-gb1422e39c313-abogki552867473-4k
+  => 源码包 Makefile 里 VERSION.PATCHLEVEL.SUBLEVEL 必须是 6.6.118
+
+支持形式：.tar.gz / .tar.xz / .zip 内核源码包；或一个可达的 git 地址。
+下载来源：https://opensource.realme.com/  （搜 RMX6688 / GT7，选 Android 17 对应版本）

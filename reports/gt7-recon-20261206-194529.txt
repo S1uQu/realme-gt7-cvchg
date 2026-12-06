@@ -1,0 +1,585 @@
+############################################################
+# cvchg GT7 recon  Sun Dec  6 19:45:28 CST 2026
+############################################################
+
+===== DEVICE / BUILD =====
+  ro.product.model           = RMX6688
+  ro.product.device          = RE602AL1
+  ro.product.name            = RMX6688
+  ro.product.brand           = realme
+  ro.product.manufacturer    = realme
+  ro.board.platform          = mt6991
+  ro.hardware                = mt6991
+  ro.build.version.release   = 17
+  ro.build.version.sdk       = 37
+  ro.build.display.id        = RMX6688_17.0.1.200(CN01)
+  ro.build.fingerprint       = realme/RMX6688/RE602AL1:17/CP2A.260605.016/V.1a880ec_c6b77e_c66eee:user/release-keys
+  ro.oplus.version / realme ui = V17.0.0  
+  ro.miui.ui.version         = 
+  selinux(getenforce)        = Enforcing
+
+===== KERNEL =====
+  uname -a                   = Linux localhost 6.6.118-android15-8-gb1422e39c313-abogki552867473-4k #1 SMP PREEMPT Fri Sep  4 10:53:44 UTC 2026 aarch64 Toybox
+/data/local/tmp/gt7-recon.sh[42]: fc: history functions not available
+  /proc/version              = 
+/data/local/tmp/gt7-recon.sh[43]: fc: history functions not available
+  uptime                     = 
+
+===== ROOT / MANAGER =====
+  id                         = uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+  magisk                     = 
+  ksud                       = ksud 3.3.1 (uapi: 5)
+  /data/adb                  = total 4955 drwx------ 14 root   root      3452 2026-12-06 19:34 . drwxrwx--x 86 system system    4096 2026-12-06 19:34 .. -rw-------  1 root   root       695 2026-12-06 13:12 .colorpilot_fc_policy.ysgp -rw-------  1 root   root      3116 2026-12-06 13:12 .colorpilot_th_policy.ysgp -rw-------  1 root   root       181 2026-12-06 13:12 .colorpilot_token -rw-rw-rw-  1 root   root         2 2026-10-31 20:27 .xyh_comfort_30c.agreed -rw-------  1 root   root       114 2026-12-06 19:34 .xyh_comfort_30c.fuse -rw-------  1 root   root        20 2026-10-27 13:53 .xyh_comfort_30c.lic drwxr-xr-x  2 root   root      3452 2026-12-06 19:34 Astra_MaxRefresh_Pro_data drwx------  6 root   root      3452 2026-12-06 19:45 agh -rw-------  1 root   root         5 2026-12-06 19:34 aurora_cleanup.lock drwxr-xr-x  3 root   root      3452 2026-12-06 13:12 colorpilot drwx------  7 root   root      3452 2026-11-20 19:54 ksu -rwxr-xr-x  1 root   root   4990848 2026-12-06 18:47 ksud drwxrwxrwx  6 root   root      3452 2026-12-06 19:34 lspd drwxr-xr-x  9 root   root      3452 2026-12-06 19:34 modules drwx------  2 root   root      3452 2026-12-06 18:36 modules_update dr-xr-xr-x  3 root   root      3452 2026-11-21 01:22 neozygisk dr-xr-xr-x  3 root   root      3452 2026-11-23 14:52 nyazygisk drwxr-xr-x  2 root   root      3452 2026-12-05 20:40 post-fs-data.d drwxr-xr-x  2 root   root      3452 2026-12-05 20:47 service.d drwxr-xr-x  2 root   root      3452 2026-05-14 18:31 zygisksu 
+  modules                    = AppOpt_Aloazny Astra_MaxRefresh_Pro Aurora_clear VulkanRenderBoost adguardhome zygisk_lsposed zygisksu 
+
+===== OPLUS_CHG 内核模块 (oplus_chg_v2.ko) =====
+  oplus_chg_v2.ko            = /vendor/lib/modules/oplus_chg_v2.ko
+  size                       = 9862472
+  md5                        = 9fe4c07bfe4e8c152d3de4df979636e3
+  vermagic(modinfo)          = 6.6.118-android15-8-o-g71dfb4d0e829-4k
+  已加载 oplus_chg        = oplus_chg_v2 5177344 431 mt6379_battery,mtk_pep,mtk_pep20,mtk_pd_charging,mtk_pep45,mtk_pep40,mtk_chg_type_det, Live 0x0000000000000000 (O)
+  模块内其它 oplus ko   = oplus_ak09970.ko oplus_audio_daemon.ko oplus_audio_netlink.ko oplus_binder_strategy.ko oplus_bsp_cpu_game.ko oplus_bsp_dfr_combkey_monitor.ko oplus_bsp_dfr_escape_mode.ko oplus_bsp_dfr_fdleak_check.ko oplus_bsp_dfr_force_shutdown.ko oplus_bsp_dfr_hung_task_enhance.ko oplus_bsp_dfr_init_watchdog.ko oplus_bsp_dfr_keyevent_handler.ko oplus_bsp_dfr_kmsg_wb.ko oplus_bsp_dfr_kp_freeze_detect.ko oplus_bsp_dfr_last_boot_reason.ko oplus_bsp_dfr_pmic_monitor.ko oplus_bsp_dfr_reboot_speed.ko oplus_bsp_dfr_shutdown_detect.ko oplus_bsp_dfr_shutdown_speed.ko oplus_bsp_dfr_theia.ko oplus_bsp_dfr_ubt.ko oplus_bsp_dynamic_readahead.ko oplus_bsp_file_read_record.ko oplus_bsp_freq_tune_policy.ko oplus_bsp_game_opt.ko oplus_bsp_geas_system.ko oplus_bsp_hybridswap_zram.ko oplus_bsp_kpie.ko oplus_bsp_kshrink_slabd.ko oplus_bsp_kswapd_opt.ko oplus_bsp_memleak_detect.ko oplus_bsp_midas.ko oplus_bsp_pcppages_opt.ko oplus_bsp_pogo_keyboard.ko oplus_bsp_qos_sched.ko oplus_bsp_schedinfo.ko oplus_bsp_schedtune.ko oplus_bsp_sigkill_diagnosis.ko oplus_bsp_smart_freq.ko oplus_bsp_synaptics_tcm2.ko oplus_bsp_task_cpustats.ko oplus_bsp_task_overload.ko oplus_bsp_task_sched.ko oplus_bsp_tp_hbp_goodix_gt99x6.ko oplus_bsp_uff_fp_driver.ko oplus_bsp_uxmem_opt.ko oplus_bsp_waker_identify.ko oplus_bsp_zram_opt.ko oplus_bsp_zsmalloc.ko oplus_bsp_zstdn.ko oplus_cam_event_report.ko oplus_camera_ak7316m.ko oplus_camera_ak7316t.ko oplus_camera_ak7316t33.ko oplus_camera_ak7377m.ko oplus_camera_al9800a_25922.ko oplus_camera_al9800a_26921.ko oplus_camera_dw9786.ko oplus_camera_dw9827c_main_25061.ko oplus_camera_gt9764v_wide_25061.ko oplus_camera_jd5516w.ko oplus_camera_jd5516w_24618.ko oplus_camera_jd5516we4.ko oplus_camera_ois_dw9786.ko oplus_camera_ois_power.ko oplus_camera_tof8801.ko oplus_chg_v2.ko oplus_connectivity_routerboost.ko oplus_connectivity_sla.ko oplus_fan.ko oplus_freqqos_monitor.ko oplus_hbp_core.ko oplus_ipa_thermal.ko oplus_lock_torture.ko oplus_locking_strategy.ko oplus_magcvr_ak09973.ko oplus_magcvr_mxm1120.ko oplus_magnetic_cover.ko oplus_mha100kn.ko oplus_network_app_monitor.ko oplus_network_data_module.ko oplus_network_dns_cache.ko oplus_network_dns_hook.ko oplus_network_dns_optimizer.ko oplus_network_fast_bwe.ko oplus_network_game_first.ko oplus_network_linkpower_module.ko oplus_network_qr_scan.ko oplus_network_satellite.ko oplus_network_satellite_rsmc.ko oplus_network_sched.ko oplus_network_score.ko oplus_network_sk_predict.ko oplus_network_snapshot.ko oplus_network_stats_calc.ko oplus_network_tcp_monitor.ko oplus_network_tcpdump_enhance.ko oplus_network_tuning.ko oplus_network_vip_task.ko oplus_network_vnet.ko oplus_patch.ko oplus_power_hook.ko oplus_powermodel.ko oplus_powermodel_gpu_utility.ko oplus_rpmh_statics.ko oplus_secure_common.ko oplus_secure_guard_new.ko oplus_sensor_deviceinfo.ko oplus_sensor_feedback.ko oplus_sensor_ir_core.ko oplus_sensor_kookong_ir_pwm.ko oplus_slc.ko oplus_standby_netlink.ko oplus_sync_fence.ko oplus_sys_hans.ko oplus_sys_stability_helper.ko oplus_trace_sensor.ko oplus_trace_sensor_err.ko oplus_wifi_swtp.ko oplus_wifi_wsa.ko oplus_wificapcenter.ko oplus_wireless_pen.ko oplus_ak09970.ko oplus_audio_daemon.ko oplus_audio_netlink.ko oplus_binder_strategy.ko oplus_bsp_cpu_game.ko oplus_bsp_dfr_combkey_monitor.ko oplus_bsp_dfr_escape_mode.ko oplus_bsp_dfr_fdleak_check.ko oplus_bsp_dfr_force_shutdown.ko oplus_bsp_dfr_hung_task_enhance.ko oplus_bsp_dfr_init_watchdog.ko oplus_bsp_dfr_keyevent_handler.ko oplus_bsp_dfr_kmsg_wb.ko oplus_bsp_dfr_kp_freeze_detect.ko oplus_bsp_dfr_last_boot_reason.ko oplus_bsp_dfr_pmic_monitor.ko oplus_bsp_dfr_reboot_speed.ko oplus_bsp_dfr_shutdown_detect.ko oplus_bsp_dfr_shutdown_speed.ko oplus_bsp_dfr_theia.ko oplus_bsp_dfr_ubt.ko oplus_bsp_dynamic_readahead.ko oplus_bsp_file_read_record.ko oplus_bsp_freq_tune_policy.ko oplus_bsp_game_opt.ko oplus_bsp_geas_system.ko oplus_bsp_hybridswap_zram.ko oplus_bsp_kpie.ko oplus_bsp_kshrink_slabd.ko oplus_bsp_kswapd_opt.ko oplus_bsp_memleak_detect.ko oplus_bsp_midas.ko oplus_bsp_pcppages_opt.ko oplus_bsp_pogo_keyboard.ko oplus_bsp_qos_sched.ko oplus_bsp_schedinfo.ko oplus_bsp_schedtune.ko oplus_bsp_sigkill_diagnosis.ko oplus_bsp_smart_freq.ko oplus_bsp_synaptics_tcm2.ko oplus_bsp_task_cpustats.ko oplus_bsp_task_overload.ko oplus_bsp_task_sched.ko oplus_bsp_tp_hbp_goodix_gt99x6.ko oplus_bsp_uff_fp_driver.ko oplus_bsp_uxmem_opt.ko oplus_bsp_waker_identify.ko oplus_bsp_zram_opt.ko oplus_bsp_zsmalloc.ko oplus_bsp_zstdn.ko oplus_cam_event_report.ko oplus_camera_ak7316m.ko oplus_camera_ak7316t.ko oplus_camera_ak7316t33.ko oplus_camera_ak7377m.ko oplus_camera_al9800a_25922.ko oplus_camera_al9800a_26921.ko oplus_camera_dw9786.ko oplus_camera_dw9827c_main_25061.ko oplus_camera_gt9764v_wide_25061.ko oplus_camera_jd5516w.ko oplus_camera_jd5516w_24618.ko oplus_camera_jd5516we4.ko oplus_camera_ois_dw9786.ko oplus_camera_ois_power.ko oplus_camera_tof8801.ko oplus_chg_v2.ko oplus_connectivity_routerboost.ko oplus_connectivity_sla.ko oplus_fan.ko oplus_freqqos_monitor.ko oplus_hbp_core.ko oplus_ipa_thermal.ko oplus_lock_torture.ko oplus_locking_strategy.ko oplus_magcvr_ak09973.ko oplus_magcvr_mxm1120.ko oplus_magnetic_cover.ko oplus_mha100kn.ko oplus_network_app_monitor.ko oplus_network_data_module.ko oplus_network_dns_cache.ko oplus_network_dns_hook.ko oplus_network_dns_optimizer.ko oplus_network_fast_bwe.ko oplus_network_game_first.ko oplus_network_linkpower_module.ko oplus_network_qr_scan.ko oplus_network_satellite.ko oplus_network_satellite_rsmc.ko oplus_network_sched.ko oplus_network_score.ko oplus_network_sk_predict.ko oplus_network_snapshot.ko oplus_network_stats_calc.ko oplus_network_tcp_monitor.ko oplus_network_tcpdump_enhance.ko oplus_network_tuning.ko oplus_network_vip_task.ko oplus_network_vnet.ko oplus_patch.ko oplus_power_hook.ko oplus_powermodel.ko oplus_powermodel_gpu_utility.ko oplus_rpmh_statics.ko oplus_secure_common.ko oplus_secure_guard_new.ko oplus_sensor_deviceinfo.ko oplus_sensor_feedback.ko oplus_sensor_ir_core.ko oplus_sensor_kookong_ir_pwm.ko oplus_slc.ko oplus_standby_netlink.ko oplus_sync_fence.ko oplus_sys_hans.ko oplus_sys_stability_helper.ko oplus_trace_sensor.ko oplus_trace_sensor_err.ko oplus_wifi_swtp.ko oplus_wifi_wsa.ko oplus_wificapcenter.ko oplus_wireless_pen.ko 
+
+===== KALLSYMS 目标符号 (4 套钩子挂钩前提) =====
+  vote                       = FOUND  0000000000000000 t vote	[oplus_chg_v2]
+  puc_strategy_get_data      = FOUND  0000000000000000 t puc_strategy_get_data	[oplus_chg_v2]
+  puc2_strategy_register     = FOUND  0000000000000000 t puc2_strategy_register	[oplus_chg_v2]
+  oplus_ufcs_monitor_work    = FOUND  0000000000000000 t oplus_ufcs_monitor_work	[oplus_chg_v2]
+  oplus_pps_monitor_work     = FOUND  0000000000000000 t oplus_pps_monitor_work	[oplus_chg_v2]
+  oplus_ufcs_gauge_update_work = FOUND  0000000000000000 t oplus_ufcs_gauge_update_work	[oplus_chg_v2]
+  oplus_pps_charge_allow_check = FOUND  0000000000000000 t oplus_pps_charge_allow_check	[oplus_chg_v2]
+  oplus_chg_adsp_ufcs_pdo_set = MISSING
+  kallsyms 可用性         = 0000000000000000
+
+===== /proc/oplus-votable 节点 =====
+  存在                     = YES
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [CHG_DISABLE] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [CHG_SUSPEND] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [COOL_DOWN] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [CPA_REQ_LOCK] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [FLASH_MODE] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [FV_MAX] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [FV_MIN] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [GAUGE_SHUTDOWN_VOLTAGE] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [GAUGE_TERM_VOLTAGE] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [GAUGE_UPDATE] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [OTG_DISABLE] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [PD_BOOST_DISABLE] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [PD_SVOOC] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [PLC_FORCE_BUCK] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [PPS_BOOT] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [PPS_CURR] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [PPS_DISABLE] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [PPS_NOT_ALLOW] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [SC8547D_DISABLE:0] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [SC8547D_DISABLE:1] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [TARGET_SHUTDOWN_VOLTAGE] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [TARGET_TERM_VOLTAGE] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [UFCS_BOOT] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [UFCS_CURR] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [UFCS_DISABLE] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [UFCS_NOT_ALLOW] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [VOOC_BOOT] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [VOOC_CHG_AUTO_MODE] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [VOOC_CURR] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [VOOC_DISABLE] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [VOOC_NOT_ALLOW] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [VOOC_VAC2V2X_UVP] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [WIRED_CHARGE_SUSPEND] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [WIRED_CHARGING_DISABLE] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [WIRED_FCC] force_active=? force_val=?
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[97]: fc: history functions not available
+  [WIRED_ICL] force_active=? force_val=?
+
+===== oplus_chg sysfs 关键节点 =====
+/data/local/tmp/gt7-recon.sh[110]: fc: history functions not available
+  /sys/class/oplus_chg/common/plc = EXISTS  => 
+/data/local/tmp/gt7-recon.sh[110]: fc: history functions not available
+  /sys/devices/virtual/oplus_chg/common/plc = EXISTS  => 
+/data/local/tmp/gt7-recon.sh[110]: fc: history functions not available
+  /sys/devices/virtual/oplus_chg/common/adapter_power = EXISTS  => 
+/data/local/tmp/gt7-recon.sh[110]: fc: history functions not available
+  /sys/class/oplus_chg/common/adapter_power = EXISTS  => 
+/data/local/tmp/gt7-recon.sh[110]: fc: history functions not available
+  /sys/class/oplus_chg/common/cpa_power = EXISTS  => 
+/data/local/tmp/gt7-recon.sh[110]: fc: history functions not available
+  /sys/devices/virtual/oplus_chg/battery/mmi_charging_enable = EXISTS  => 
+/data/local/tmp/gt7-recon.sh[110]: fc: history functions not available
+  /sys/devices/virtual/oplus_chg/battery/battery_log_head = EXISTS  => 
+/data/local/tmp/gt7-recon.sh[110]: fc: history functions not available
+  /sys/devices/virtual/oplus_chg/battery/battery_log_content = EXISTS  => 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+  oplus_chg 目录树        = /sys/kernel/tracing/instances/wifi/events/oplus_chg_track /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_smart_replenish_session_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_ui_grid_still_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_ui_grid_jump_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_uisoc_to_soc_jump_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_uisoc_jump_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_soc_jump_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_uisoc_load_soc_jump_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_single_break_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_mul_break_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_cycle_tier_derate_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_cpabnormal_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_dec_cv_info_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_plc_info_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_deep_dischg_profile_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_deep_dischg_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_gauge_sili_lifetime_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_gauge_sili_monitor_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_gauge_sili_application_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_gauge_info_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_low_batt_monitor_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_cycle_info_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_pre_chg_batt_r_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_lpd_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_usbtemp_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_ufcs_powerbank_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_uisoc_keep_1_t_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_rechg_soc_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_endurance_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_eis_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_ai_cv_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_bcc_si_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_anti_expansion_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_batt_damage_detect_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_up_limit_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_uisoh_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_parallelchg_foldmode_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_plugout_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_wls_powerbank_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_wls_rx_break_stat 
+
+===== POWER_SUPPLY 电池 / USB =====
+  --- [battery] ---
+    type                         = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    status                       = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    present                      = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    voltage_now                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    voltage_max                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    current_now                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    capacity                     = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    capacity_level               = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    temp                         = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    health                       = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    charge_type                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    charge_full                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    charge_full_design           = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    cycle_count                  = 
+  --- [mt6379-gauge1] ---
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    type                         = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    present                      = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    online                       = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    voltage_now                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    current_now                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    current_max                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    capacity_level               = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    temp                         = 
+  --- [mtk-battery] ---
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    type                         = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    present                      = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    voltage_now                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    current_now                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    capacity                     = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    capacity_level               = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    temp                         = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    health                       = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    charge_full                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    charge_full_design           = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    cycle_count                  = 
+  --- [mtk-master-charger] ---
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    type                         = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    present                      = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    online                       = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    voltage_now                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    voltage_max                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    constant_charge_current_max  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    temp                         = 
+  --- [mtk-mst-div-charger] ---
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    type                         = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    present                      = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    online                       = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    voltage_now                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    voltage_max                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    constant_charge_current_max  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    temp                         = 
+  --- [mtk-slave-charger] ---
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    type                         = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    present                      = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    online                       = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    voltage_now                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    voltage_max                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    constant_charge_current_max  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    temp                         = 
+  --- [mtk-slv-div-charger] ---
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    type                         = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    present                      = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    online                       = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    voltage_now                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    voltage_max                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    constant_charge_current_max  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    temp                         = 
+  --- [primary_chg] ---
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    type                         = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    status                       = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    online                       = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    voltage_max                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    current_max                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    constant_charge_current_max  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    constant_charge_voltage_max  = 
+  --- [usb] ---
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    type                         = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    online                       = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    voltage_now                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    voltage_max                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    current_now                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    current_max                  = 
+/data/local/tmp/gt7-recon.sh[124]: fc: history functions not available
+    temp                         = 
+
+===== 电芯拓扑判定 =====
+/data/local/tmp/gt7-recon.sh[127]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[128]: fc: history functions not available
+  battery voltage_max(µV)   = 
+  推断                     = 1S 单电芯 (<=5.5V)  <GT7 期望值>
+/data/local/tmp/gt7-recon.sh[135]: fc: history functions not available
+  constant_charge_voltage_max(µV) = 
+
+===== 热区 (shell_back / battery) =====
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+/data/local/tmp/gt7-recon.sh[145]: fc: history functions not available
+
+===== 当前充电状态快照 =====
+/data/local/tmp/gt7-recon.sh[148]: fc: history functions not available
+  usb online                 = 
+/data/local/tmp/gt7-recon.sh[149]: fc: history functions not available
+  usb voltage_now            = 
+/data/local/tmp/gt7-recon.sh[150]: fc: history functions not available
+  usb current_now            = 
+/data/local/tmp/gt7-recon.sh[151]: fc: history functions not available
+  battery voltage_now        = 
+/data/local/tmp/gt7-recon.sh[152]: fc: history functions not available
+  battery current_now        = 
+/data/local/tmp/gt7-recon.sh[153]: fc: history functions not available
+  battery capacity           = 
+
+===== SUMMARY（移植关键结论） =====
+  model=RMX6688  platform=mt6991  kernel=6.6.118-android15-8-gb1422e39c313-abogki552867473-4k
+  oplus_chg_v2.ko=/vendor/lib/modules/oplus_chg_v2.ko
+  /proc/oplus-votable=YES
+  battery_log=YES
+  series_cells_guess=1
+  sym vote=N
+  sym puc_strategy_get_data=N
+  sym puc2_strategy_register=N
+  sym oplus_ufcs_monitor_work=N
+  sym oplus_pps_monitor_work=N
+  sym oplus_chg_adsp_ufcs_pdo_set=N
+######## END recon ########

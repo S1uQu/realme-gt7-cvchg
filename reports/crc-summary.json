@@ -1,0 +1,36 @@
+{
+  "module_dir": "/home/wekit/allmods",
+  "files": 378,
+  "modules_processed": 378,
+  "modules_without_versions": [],
+  "parse_errors": [],
+  "total_distinct_symbols": 4966,
+  "total_records": 23634,
+  "conflict_symbols": {},
+  "coverage": {
+    "register_kprobe": "0472cf3b",
+    "unregister_kprobe": "eb78b1ed",
+    "copy_from_kernel_nofault": "4531ab62",
+    "alt_cb_patch_nops": "a65c6def",
+    "memset": "dcb764ad",
+    "_printk": "92997ed8",
+    "__stack_chk_fail": "f0fdf6cb",
+    "module_layout": "4e276f37",
+    "memcpy": "4829a47e",
+    "memmove": "5a9f1d63",
+    "strlen": "98cf60b3",
+    "snprintf": "656e4a6e",
+    "scnprintf": "96848186",
+    "__kmalloc": "eb233a45",
+    "kfree": "037a0cba",
+    "_raw_spin_lock": "ba8fbd64",
+    "_raw_spin_unlock": "b5b54b34",
+    "__check_object_size": "88db9f48",
+    "__memcpy": "MISSING",
+    "fortify_panic": "cbd4898c",
+    "kstrtoint": "8c8569cb"
+  },
+  "vermagics": {
+    "6.6.118-android15-8-o-g71dfb4d0e829-4k SMP preempt mod_unload modversions aarch64": 378
+  }
+}

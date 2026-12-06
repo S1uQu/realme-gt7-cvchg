@@ -1,0 +1,222 @@
+############################################################
+# cvchg GT7 recon v2  Sun Dec  6 19:46:07 CST 2026
+############################################################
+
+===== DEVICE / BUILD =====
+  ro.product.model           = RMX6688
+  ro.product.device          = RE602AL1
+  ro.product.name            = RMX6688
+  ro.product.brand           = realme
+  ro.board.platform          = mt6991
+  ro.hardware                = mt6991
+  android.release            = 17
+  android.sdk                = 37
+  build.display.id           = RMX6688_17.0.1.200(CN01)
+  build.fingerprint          = realme/RMX6688/RE602AL1:17/CP2A.260605.016/V.1a880ec_c6b77e_c66eee:user/release-keys
+  oplusrom                   = V17.0.0
+  oplus.version              = 
+  realmeui.version           = 
+  selinux(getenforce)        = Enforcing
+
+===== KERNEL =====
+  uname -a                   = Linux localhost 6.6.118-android15-8-gb1422e39c313-abogki552867473-4k #1 SMP PREEMPT Fri Sep  4 10:53:44 UTC 2026 aarch64 Toybox
+  /proc/version              = Linux version 6.6.118-android15-8-gb1422e39c313-abogki552867473-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri Sep  4 10:53:44 UTC 2026
+
+===== ROOT / MANAGER =====
+  id                         = uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+  magisk                     = 
+  ksud                       = ksud 3.3.1 (uapi: 5)
+  modules                    = AppOpt_Aloazny Astra_MaxRefresh_Pro Aurora_clear VulkanRenderBoost adguardhome zygisk_lsposed zygisksu 
+
+===== OPLUS_CHG 内核模块 =====
+  oplus_chg_v2.ko            = /vendor/lib/modules/oplus_chg_v2.ko
+  size                       = 9862472
+  md5                        = 9fe4c07bfe4e8c152d3de4df979636e3
+  vermagic                   = vermagic=6.6.118-android15-8-o-g71dfb4d0e829-4k SMP preempt mod_unload modversions aarch64
+  已加载                  = oplus_chg_v2 5177344 431 mt6379_battery,mtk_pep,mtk_pep20,mtk_pd_charging,mtk_pep45,mtk_pep40,mtk_chg_type_det, Live 0x0000000000000000 (O)
+
+===== KALLSYMS 目标符号 =====
+  vote                       = FOUND  0000000000000000 t vote [oplus_chg_v2]
+  puc_strategy_get_data      = FOUND  0000000000000000 t puc_strategy_get_data [oplus_chg_v2]
+  puc2_strategy_register     = FOUND  0000000000000000 t puc2_strategy_register [oplus_chg_v2]
+  oplus_ufcs_monitor_work    = FOUND  0000000000000000 t oplus_ufcs_monitor_work [oplus_chg_v2]
+  oplus_pps_monitor_work     = FOUND  0000000000000000 t oplus_pps_monitor_work [oplus_chg_v2]
+  oplus_ufcs_gauge_update_work = FOUND  0000000000000000 t oplus_ufcs_gauge_update_work [oplus_chg_v2]
+  oplus_pps_charge_allow_check = FOUND  0000000000000000 t oplus_pps_charge_allow_check [oplus_chg_v2]
+  oplus_chg_adsp_ufcs_pdo_set = MISSING
+
+===== /proc/oplus-votable 节点 =====
+  存在                     = YES
+  [CHG_DISABLE] force_active=0 force_val=0
+  [CHG_SUSPEND] force_active=0 force_val=0
+  [COOL_DOWN] force_active=0 force_val=0
+  [CPA_REQ_LOCK] force_active=0 force_val=0
+  [FLASH_MODE] force_active=0 force_val=0
+  [FV_MAX] force_active=0 force_val=0
+  [FV_MIN] force_active=0 force_val=0
+  [GAUGE_SHUTDOWN_VOLTAGE] force_active=0 force_val=0
+  [GAUGE_TERM_VOLTAGE] force_active=0 force_val=0
+  [GAUGE_UPDATE] force_active=1 force_val=1000
+  [OTG_DISABLE] force_active=0 force_val=0
+  [PD_BOOST_DISABLE] force_active=0 force_val=0
+  [PD_SVOOC] force_active=0 force_val=0
+  [PLC_FORCE_BUCK] force_active=0 force_val=0
+  [PPS_BOOT] force_active=0 force_val=0
+  [PPS_CURR] force_active=0 force_val=0
+  [PPS_DISABLE] force_active=0 force_val=0
+  [PPS_NOT_ALLOW] force_active=0 force_val=0
+  [SC8547D_DISABLE:0] force_active=0 force_val=0
+  [SC8547D_DISABLE:1] force_active=0 force_val=0
+  [TARGET_SHUTDOWN_VOLTAGE] force_active=0 force_val=0
+  [TARGET_TERM_VOLTAGE] force_active=0 force_val=0
+  [UFCS_BOOT] force_active=0 force_val=0
+  [UFCS_CURR] force_active=0 force_val=0
+  [UFCS_DISABLE] force_active=0 force_val=0
+  [UFCS_NOT_ALLOW] force_active=0 force_val=0
+  [VOOC_BOOT] force_active=0 force_val=0
+  [VOOC_CHG_AUTO_MODE] force_active=0 force_val=0
+  [VOOC_CURR] force_active=0 force_val=0
+  [VOOC_DISABLE] force_active=0 force_val=0
+  [VOOC_NOT_ALLOW] force_active=0 force_val=0
+  [VOOC_VAC2V2X_UVP] force_active=0 force_val=0
+  [WIRED_CHARGE_SUSPEND] force_active=0 force_val=0
+  [WIRED_CHARGING_DISABLE] force_active=0 force_val=0
+  [WIRED_FCC] force_active=0 force_val=0
+  [WIRED_ICL] force_active=0 force_val=0
+
+===== oplus_chg sysfs 关键节点 =====
+  /sys/class/oplus_chg/common/plc = EXISTS => status=2
+  /sys/devices/virtual/oplus_chg/common/plc = EXISTS => status=2
+  /sys/devices/virtual/oplus_chg/common/adapter_power = EXISTS => 2500
+  /sys/class/oplus_chg/common/adapter_power = EXISTS => 2500
+  /sys/class/oplus_chg/common/cpa_power = EXISTS => 2500
+  /sys/devices/virtual/oplus_chg/battery/mmi_charging_enable = EXISTS => 1
+  /sys/devices/virtual/oplus_chg/battery/battery_log_head = EXISTS => ,batt_temp,shell_temp,vbat_mv,vbat_min_mv,ibat_ma,batt_soc,ui_soc,wired_online,charge_type,notify_code,wired_ibus_ma,wired_vbus_mv,smooth_soc,led_on,fv_mv,fcc_m
+  oplus_chg 目录           = /sys/kernel/tracing/instances/wifi/events/oplus_chg_track /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_smart_replenish_session_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_ui_grid_still_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_ui_grid_jump_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_uisoc_to_soc_jump_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_uisoc_jump_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_soc_jump_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_uisoc_load_soc_jump_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_single_break_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_mul_break_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_cycle_tier_derate_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_cpabnormal_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_dec_cv_info_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_plc_info_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_deep_dischg_profile_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_deep_dischg_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_gauge_sili_lifetime_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_gauge_sili_monitor_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_gauge_sili_application_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_gauge_info_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_low_batt_monitor_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_cycle_info_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_pre_chg_batt_r_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_lpd_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_usbtemp_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_ufcs_powerbank_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_uisoc_keep_1_t_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_rechg_soc_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_endurance_stat /sys/kernel/tracing/instances/wifi/events/oplus_chg_track/chg_eis_stat 
+
+===== POWER_SUPPLY 电池 / USB =====
+  --- [battery] ---
+    type                         = Battery
+    status                       = Charging
+    present                      = 1
+    voltage_now                  = 3999
+    voltage_max                  = 3999
+    current_now                  = 145
+    capacity                     = 64
+    capacity_level               = Normal
+    temp                         = 305
+    health                       = Good
+    charge_type                  = Fast
+    charge_full                  = 7200000
+    charge_full_design           = 7200000
+    cycle_count                  = 303
+  --- [mt6379-gauge1] ---
+    type                         = Unknown
+    present                      = 1
+    online                       = 1
+    voltage_now                  = 4000000
+    current_now                  = 0
+    current_max                  = 0
+    capacity_level               = Unknown
+    temp                         = 250
+  --- [mtk-battery] ---
+    type                         = Battery
+    present                      = 1
+    voltage_now                  = 4000000
+    current_now                  = 0
+    capacity                     = 50
+    capacity_level               = Normal
+    temp                         = 250
+    health                       = Good
+    charge_full                  = 3760000
+    charge_full_design           = 3760000
+    cycle_count                  = 1
+  --- [mtk-master-charger] ---
+    type                         = Unknown
+    present                      = 1
+    online                       = 1
+    voltage_now                  = 4877
+    voltage_max                  = 1
+    constant_charge_current_max  = 600000
+    temp                         = -400
+  --- [mtk-mst-div-charger] ---
+    type                         = Unknown
+    present                      = 0
+    online                       = 0
+    voltage_now                  = 4877
+    voltage_max                  = 1
+    constant_charge_current_max  = -95
+    temp                         = -400
+  --- [mtk-slave-charger] ---
+    type                         = Unknown
+    present                      = 0
+    online                       = 0
+    voltage_now                  = 4883
+    voltage_max                  = 1
+    constant_charge_current_max  = -95
+    temp                         = -400
+  --- [mtk-slv-div-charger] ---
+    type                         = Unknown
+    present                      = 0
+    online                       = 0
+    voltage_now                  = 4877
+    voltage_max                  = 1
+    constant_charge_current_max  = -95
+    temp                         = -400
+  --- [primary_chg] ---
+    type                         = USB
+    status                       = Charging
+    online                       = 2
+    voltage_max                  = 5000000
+    current_max                  = 500000
+    constant_charge_current_max  = 4000000
+    constant_charge_voltage_max  = 4710000
+  --- [usb] ---
+    type                         = USB
+    online                       = 1
+    voltage_now                  = 4883000
+    voltage_max                  = 5000000
+    current_now                  = 477000
+    current_max                  = 500000
+    temp                         = 34
+
+===== 电芯拓扑判定 =====
+  voltage_max(µV)           = 3998
+  推断                     = 1S
+
+===== 热区 (shell_back / batt / chg) =====
+  thermal_zone0 [mtk-master-charger] = temp=-40000 emul=yes
+  thermal_zone1 [mtk-slave-charger] = temp=-40000 emul=yes
+  thermal_zone11 [battery]   = temp=30500 emul=yes
+  thermal_zone12 [mtk-battery] = temp=30500 emul=yes
+  thermal_zone2 [mtk-mst-div-charger] = temp=-40000 emul=yes
+  thermal_zone3 [mtk-slv-div-charger] = temp=-40000 emul=yes
+  thermal_zone80 [shell_front] = temp=28800 emul=yes
+  thermal_zone81 [shell_frame] = temp=29100 emul=yes
+  thermal_zone82 [shell_back] = temp=29500 emul=yes
+
+===== 充电状态快照 =====
+  usb online                 = 1
+  usb voltage_now            = 4877000
+  usb current_now            = 475000
+  battery voltage_now        = 4000
+  battery current_now        = 198
+  battery capacity           = 64
+
+===== battery_log 头字段（若存在） =====
+  HEAD: ,batt_temp,shell_temp,vbat_mv,vbat_min_mv,ibat_ma,batt_soc,ui_soc,wired_online,charge_type,notify_code,wired_ibus_ma,wired_vbus_mv,smooth_soc,led_on,fv_mv,fcc_ma,wired_icl_ma,otg_switch,cool_down,bcc_current,normal_cool_down,chg_cycle,mmi_chg,usb_status,cc_detect,batt_full,rechging,pd_svooc,prop_status,batt_qmax,batt_soh,gauge_car_c,batt_rm,batt_fcc,high_temp_vol_time,vooc_online,vooc_started,vooc
+  CONTENT: ,351,297,4000,4000,198,62,64,1,1,0,475,4883,64,1,4500,600,500,0,2,-22,2,0,1,0,2,0,0,0,1,7046,98,0,3853,6302,47068,0,0,0,0,0,0
+
+===== SUMMARY（移植关键结论） =====
+  model=RMX6688 platform=mt6991 kernel=6.6.118-android15-8-gb1422e39c313-abogki552867473-4k
+  oplus_chg_v2.ko=/vendor/lib/modules/oplus_chg_v2.ko
+  /proc/oplus-votable=YES
+  battery_log=YES
+  series_cells=1
+  sym vote=Y
+  sym puc_strategy_get_data=Y
+  sym puc2_strategy_register=Y
+  sym oplus_ufcs_monitor_work=Y
+  sym oplus_pps_monitor_work=Y
+  sym oplus_chg_adsp_ufcs_pdo_set=N
+######## END recon ########

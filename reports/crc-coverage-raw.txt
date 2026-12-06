@@ -1,0 +1,33 @@
+total distinct symbols: 4966
+total __versions records: 23634
+conflict symbols: 0
+modules processed (with __versions): 378 / 378
+modules without __versions: 0
+parse errors: 0
+vermagics:
+  [378] 6.6.118-android15-8-o-g71dfb4d0e829-4k SMP preempt mod_unload modversions aarch64
+
+=== TARGET COVERAGE ===
+register_kprobe            0x0472cf3b  [OK]  (9 mods, e.g. inte.ko)
+unregister_kprobe          0xeb78b1ed  [OK]  (9 mods, e.g. inte.ko)
+copy_from_kernel_nofault   0x4531ab62  [OK]  (1 mods, e.g. mtk_heap_debug.ko)
+alt_cb_patch_nops          0xa65c6def  [OK]  (220 mods, e.g. apu_aov.ko)
+memset                     0xdcb764ad  [OK]  (215 mods, e.g. apu_aov.ko)
+_printk                    0x92997ed8  [OK]  (329 mods, e.g. adsp-v2.ko)
+__stack_chk_fail           0xf0fdf6cb  [OK]  (314 mods, e.g. adsp-v2.ko)
+module_layout              0x4e276f37  [OK]  (378 mods, e.g. adsp-v2.ko)
+memcpy                     0x4829a47e  [OK]  (146 mods, e.g. apu_top.ko)
+memmove                    0x5a9f1d63  [OK]  (16 mods, e.g. btmtk_uart_unify.ko)
+strlen                     0x98cf60b3  [OK]  (107 mods, e.g. apu_aov.ko)
+snprintf                   0x656e4a6e  [OK]  (145 mods, e.g. apu_top.ko)
+scnprintf                  0x96848186  [OK]  (80 mods, e.g. apu_top.ko)
+__kmalloc                  0xeb233a45  [OK]  (119 mods, e.g. apu_aov.ko)
+kfree                      0x037a0cba  [OK]  (205 mods, e.g. apu_aov.ko)
+_raw_spin_lock             0xba8fbd64  [OK]  (69 mods, e.g. apu_top.ko)
+_raw_spin_unlock           0xb5b54b34  [OK]  (70 mods, e.g. apu_top.ko)
+__check_object_size        0x88db9f48  [OK]  (124 mods, e.g. apu_aov.ko)
+__memcpy                   MISSING
+fortify_panic              0xcbd4898c  [OK]  (154 mods, e.g. apu_top.ko)
+kstrtoint                  0x8c8569cb  [OK]  (60 mods, e.g. apu_top.ko)
+
+MISSING: __memcpy
