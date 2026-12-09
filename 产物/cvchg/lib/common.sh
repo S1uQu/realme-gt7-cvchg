@@ -1058,6 +1058,7 @@ FAILSAFE_HOLD_TICKS=3
 
 # ---- 智能温控（闭环）：将充电中的电池温度稳定在 THERMAL_TARGET ----
 # 按滑动窗口归一化温升速率计算预测温度，温和提前收放电流上限（不交出控制权）。
+# THERMAL_ENABLE=0     # 智能温控总开关：0=关闭(默认，不做温度降流、满功率充)；1=开启
 # THERMAL_TARGET=450   # 目标温度（0.1°C；450=45.0°C；范围 300..500）
 # DERATE_FLOOR_MA=910  # 温控允许的最低电流上限（mA；范围 300..2000）
 
@@ -1072,6 +1073,7 @@ FAILSAFE_HOLD_TICKS=3
 # BYPASS_FORCE_BUCK=0
 
 # ---- 50°C 高温退回原厂（滞回窗口；单位 0.1°C）----
+# HIGH_TEMP_FALLBACK_ENABLE=0  # 高温退回总开关：0=关闭(默认，不因高温退原厂)；1=开启(到阈值交还原厂)
 # ENGAGE_MAX_TEMP=500
 # ENGAGE_RESUME_TEMP=480
 
