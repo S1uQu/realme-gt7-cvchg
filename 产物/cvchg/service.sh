@@ -174,7 +174,7 @@ service_sync_lifecycle() {
     local force_clear=${1:-0} _bt=""
     conf_parse_file "$MODDIR/cvchg.conf"
     read_batt_temp && _bt=$_batt_temp
-    if ht_hold_is_active "$_bt" "$ENGAGE_MAX_TEMP" "$ENGAGE_RESUME_TEMP"; then
+    if [ "${HIGH_TEMP_FALLBACK_ENABLE:-0}" = "1" ] && ht_hold_is_active "$_bt" "$ENGAGE_MAX_TEMP" "$ENGAGE_RESUME_TEMP"; then
         if is_int "$_bt" && [ "$_bt" -ge "$ENGAGE_MAX_TEMP" ]; then
             if ! ht_hold_exists; then
                 echo "[$(log_ts)] HIGH_TEMP_HOLD_SERVICE temp=$_bt >= $ENGAGE_MAX_TEMP -> stock" >> "$LOG"
@@ -267,7 +267,7 @@ service_clear_hooks
 conf_parse_file "$MODDIR/cvchg.conf"
 _boot_bt=""
 read_batt_temp && _boot_bt=$_batt_temp
-if ht_hold_is_active "$_boot_bt" "$ENGAGE_MAX_TEMP" "$ENGAGE_RESUME_TEMP"; then
+if [ "${HIGH_TEMP_FALLBACK_ENABLE:-0}" = "1" ] && ht_hold_is_active "$_boot_bt" "$ENGAGE_MAX_TEMP" "$ENGAGE_RESUME_TEMP"; then
     ht_hold_set
     plc_force_buck_clear || true
     clear_all_forces

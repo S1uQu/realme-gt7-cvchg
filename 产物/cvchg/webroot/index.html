@@ -259,17 +259,27 @@
       <section class="miuix-card">
         <div class="card-head">
           <div>
-            <h2>智能温控目标</h2>
-            <p>临界阻尼速度型 PI 闭环：匹配 I²R 电流缩放与稳态死区，允许小幅超调后自然回落稳在目标温</p>
+            <h2>智能温控</h2>
+            <p>打开后：电池温度高了，模块自动把充电电流收小一点帮它降温，稳在下面“想稳定在多少度”。关掉：不看温度、一直按最大功率充（更猛也更热）。默认关闭。</p>
           </div>
         </div>
-        <div class="form-grid">
+        <div class="miuix-row compact">
+          <div class="row-text">
+            <div class="row-title-line">
+              <b>智能温控：热了自动降电流</b>
+              <small class="node-pill" id="thermalPill">—</small>
+            </div>
+            <span id="thermalHint">默认关闭；开启后下面两项才生效</span>
+          </div>
+          <button class="miuix-switch" id="thermalSwitch" type="button" role="switch" aria-checked="false"><span></span></button>
+        </div>
+        <div class="form-grid" style="margin-top:10px">
           <label class="field">
-            <span>目标平衡温度 (°C, 30–50)</span>
+            <span>想稳定在多少度 (°C, 30–50)</span>
             <input id="inThermalTarget" type="number" step="0.5" min="30" max="50">
           </label>
           <label class="field">
-            <span>温控最低电流 (mA, 300–2000)</span>
+            <span>温度高时最低降到多少电流 (mA, 300–2000)</span>
             <input id="inThermalFloor" type="number" step="10" min="300" max="2000">
           </label>
         </div>
@@ -322,17 +332,27 @@
       <section class="miuix-card">
         <div class="card-head">
           <div>
-            <h2>高温退回原厂 (滞回保护)</h2>
-            <p>达到上限即清零节点并关闭内核钩子，完全交还原厂接管</p>
+            <h2>高温退回原厂</h2>
+            <p>打开后：电池温度到了下面“到多少度就交回原厂”，模块就撒手把充电交还手机原厂（更安全）。关掉：再烫也不交还（更猛、风险自负）。默认关闭。</p>
           </div>
         </div>
-        <div class="form-grid">
+        <div class="miuix-row compact">
+          <div class="row-text">
+            <div class="row-title-line">
+              <b>高温保护：太烫就交回原厂</b>
+              <small class="node-pill" id="highTempPill">—</small>
+            </div>
+            <span id="highTempHint">默认关闭；开启后下面两项才生效</span>
+          </div>
+          <button class="miuix-switch" id="highTempSwitch" type="button" role="switch" aria-checked="false"><span></span></button>
+        </div>
+        <div class="form-grid" style="margin-top:10px">
           <label class="field">
-            <span>退回阈值 MAX_TEMP (°C, 35–50)</span>
+            <span>到多少度就交回原厂 (°C, 35–50)</span>
             <input id="inEngageMaxTemp" type="number" step="0.5" min="35" max="50">
           </label>
           <label class="field">
-            <span>恢复阈值 RESUME_TEMP (°C, 30–49.9)</span>
+            <span>降到多少度再重新接管 (°C, 30–49.9)</span>
             <input id="inEngageResumeTemp" type="number" step="0.1" min="30" max="49.9">
           </label>
         </div>

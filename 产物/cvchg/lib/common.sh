@@ -598,6 +598,8 @@ conf_set_defaults() {
     SHELL_TEMP_INJECT=0
     SHELL_TEMP_INJECT_VAL=360
     BYPASS_FORCE_BUCK=0
+    THERMAL_ENABLE=0
+    HIGH_TEMP_FALLBACK_ENABLE=0
     ENGAGE_MAX_TEMP=500
     ENGAGE_RESUME_TEMP=480
     UFCS_ENABLE=1
@@ -647,7 +649,7 @@ conf_set_var() {
     _conf_err_code=""
     _conf_err_detail=""
     case "$k" in
-        UFCS_ENABLE|VOOC_ENABLE|PPS_ENABLE|TIMER_RESET_ENABLE|FULL_HOOK_ENABLE|LADDER_HOOK_ENABLE|SHELL_TEMP_INJECT|BYPASS_FORCE_BUCK)
+        UFCS_ENABLE|VOOC_ENABLE|PPS_ENABLE|TIMER_RESET_ENABLE|FULL_HOOK_ENABLE|LADDER_HOOK_ENABLE|SHELL_TEMP_INJECT|BYPASS_FORCE_BUCK|THERMAL_ENABLE|HIGH_TEMP_FALLBACK_ENABLE)
             case "$v" in
                 0) eval "$k=0"; return 0 ;;
                 1) eval "$k=1"; return 0 ;;
@@ -686,6 +688,8 @@ conf_parse_file() {
     case "$SHELL_TEMP_INJECT" in 0|1) ;; *) SHELL_TEMP_INJECT=0 ;; esac
     if [ "$SHELL_TEMP_INJECT_VAL" -lt 350 ] || [ "$SHELL_TEMP_INJECT_VAL" -gt 450 ]; then SHELL_TEMP_INJECT_VAL=360; fi
     case "$BYPASS_FORCE_BUCK" in 0|1) ;; *) BYPASS_FORCE_BUCK=0 ;; esac
+    case "$THERMAL_ENABLE" in 0|1) ;; *) THERMAL_ENABLE=0 ;; esac
+    case "$HIGH_TEMP_FALLBACK_ENABLE" in 0|1) ;; *) HIGH_TEMP_FALLBACK_ENABLE=0 ;; esac
 
     [ "$ENGAGE_MAX_TEMP" -gt 500 ] && ENGAGE_MAX_TEMP=500
     [ "$ENGAGE_MAX_TEMP" -lt 350 ] && ENGAGE_MAX_TEMP=500
@@ -784,6 +788,14 @@ conf_validate_vars() {
     case "$BYPASS_FORCE_BUCK" in
         0|1) ;;
         *) _conf_err_code=invalid_value; _conf_err_detail=BYPASS_FORCE_BUCK; return 1 ;;
+    esac
+    case "$THERMAL_ENABLE" in
+        0|1) ;;
+        *) _conf_err_code=invalid_value; _conf_err_detail=THERMAL_ENABLE; return 1 ;;
+    esac
+    case "$HIGH_TEMP_FALLBACK_ENABLE" in
+        0|1) ;;
+        *) _conf_err_code=invalid_value; _conf_err_detail=HIGH_TEMP_FALLBACK_ENABLE; return 1 ;;
     esac
 
     if ! is_num "$THERMAL_TARGET" || [ "$THERMAL_TARGET" -lt 300 ] || [ "$THERMAL_TARGET" -gt 500 ]; then

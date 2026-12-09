@@ -83,11 +83,11 @@
 
   // Tab 2 全部表单字段统一定义：[confKey, inputId, label, scale, defaultVal, isHv]
   var FORM_FIELDS = [
-    ["THERMAL_TARGET",          "inThermalTarget",    "目标平衡温度",             10, 450,   false],
-    ["DERATE_FLOOR_MA",         "inThermalFloor",     "温控最低电流",             1,  910,   false],
+    ["THERMAL_TARGET",          "inThermalTarget",    "想稳定在多少度(°C)",        10, 450,   false],
+    ["DERATE_FLOOR_MA",         "inThermalFloor",     "温度高时最低降到多少电流",   1,  910,   false],
     ["SHELL_TEMP_INJECT_VAL",   "inShellInjectVal",   "自定义注入壳温",           10, 360,   false],
-    ["ENGAGE_MAX_TEMP",         "inEngageMaxTemp",    "退回阈值 MAX_TEMP",        10, 500,   false],
-    ["ENGAGE_RESUME_TEMP",      "inEngageResumeTemp", "恢复阈值 RESUME_TEMP",     10, 480,   false],
+    ["ENGAGE_MAX_TEMP",         "inEngageMaxTemp",    "到多少度就交回原厂(°C)",     10, 500,   false],
+    ["ENGAGE_RESUME_TEMP",      "inEngageResumeTemp", "降多少度再重新接管(°C)",     10, 480,   false],
     ["CAP_MAX",                 "inCapMax",           "CAP_MAX",                 1,  13700, false],
     ["PPS_CAP_MAX",             "inPpsCapMax",        "PPS_CAP_MAX",             1,  5000,  false],
     ["SOC_CV_ONLY",             "inSocCv",            "SOC_CV_ONLY",             1,  85,    false],
@@ -640,6 +640,8 @@
     d.CFG_LADDER_HOOK_ENABLE = d.CFG_LADDER_HOOK_ENABLE === "0" ? "0" : "1";
     d.CFG_SHELL_TEMP_INJECT  = d.CFG_SHELL_TEMP_INJECT  === "1" ? "1" : "0";
     d.CFG_BYPASS_FORCE_BUCK  = d.CFG_BYPASS_FORCE_BUCK  === "1" ? "1" : "0";
+    d.CFG_THERMAL_ENABLE     = d.CFG_THERMAL_ENABLE     === "1" ? "1" : "0";
+    d.CFG_HIGH_TEMP_FALLBACK_ENABLE = d.CFG_HIGH_TEMP_FALLBACK_ENABLE === "1" ? "1" : "0";
     var isHt = d.CTL_PHASE === "high_temp" || d.HT_HOLD === "1";
     var isBypass = d.CTL_PHASE === "bypass" || d.PLC_BYPASS === "1";
 
@@ -755,6 +757,10 @@
     var bbOn = d.CFG_BYPASS_FORCE_BUCK === "1";
     var bbNodeOk = d.PLC_FORCE_BUCK_NODE_OK !== "0";
     setSwitch("bypassBuckSwitch", bbOn);
+    setSwitch("thermalSwitch", d.CFG_THERMAL_ENABLE === "1");
+    setSwitch("highTempSwitch", d.CFG_HIGH_TEMP_FALLBACK_ENABLE === "1");
+    try { var _thOn = d.CFG_THERMAL_ENABLE === "1"; ["inThermalTarget","inThermalFloor"].forEach(function (id) { var e = $(id); if (e) e.disabled = !_thOn; }); } catch (e) {}
+    try { var _htOn = d.CFG_HIGH_TEMP_FALLBACK_ENABLE === "1"; ["inEngageMaxTemp","inEngageResumeTemp"].forEach(function (id) { var e = $(id); if (e) e.disabled = !_htOn; }); } catch (e) {}
     if ($("bypassBuckSwitch")) $("bypassBuckSwitch").disabled = !bbNodeOk;
     if ($("bypassBuckPill")) {
       var bbEl = $("bypassBuckPill");
@@ -2262,6 +2268,34 @@
             if (state.status) state.status.CFG_BYPASS_FORCE_BUCK = prevVal;
             setSwitch("bypassBuckSwitch", prevVal === "1");
           }
+        });
+      });
+    });
+
+    onEl("thermalSwitch", "click", function () {
+      enqueueMutation(async function () {
+        if (!state.status || state.status.CFG_THERMAL_ENABLE === undefined) return;
+        var prevVal = state.status.CFG_THERMAL_ENABLE === "1" ? "1" : "0";
+        var next = prevVal === "1" ? "0" : "1";
+        setSwitch("thermalSwitch", next === "1");
+        state.status.CFG_THERMAL_ENABLE = next;
+        await applyConfPairs(["THERMAL_ENABLE=" + next], {
+          quiet: true, revertOnFail: true, keepDirty: true,
+          onRollback: function () { if (state.status) state.status.CFG_THERMAL_ENABLE = prevVal; setSwitch("thermalSwitch", prevVal === "1"); }
+        });
+      });
+    });
+
+    onEl("highTempSwitch", "click", function () {
+      enqueueMutation(async function () {
+        if (!state.status || state.status.CFG_HIGH_TEMP_FALLBACK_ENABLE === undefined) return;
+        var prevVal = state.status.CFG_HIGH_TEMP_FALLBACK_ENABLE === "1" ? "1" : "0";
+        var next = prevVal === "1" ? "0" : "1";
+        setSwitch("highTempSwitch", next === "1");
+        state.status.CFG_HIGH_TEMP_FALLBACK_ENABLE = next;
+        await applyConfPairs(["HIGH_TEMP_FALLBACK_ENABLE=" + next], {
+          quiet: true, revertOnFail: true, keepDirty: true,
+          onRollback: function () { if (state.status) state.status.CFG_HIGH_TEMP_FALLBACK_ENABLE = prevVal; setSwitch("highTempSwitch", prevVal === "1"); }
         });
       });
     });

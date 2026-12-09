@@ -876,6 +876,12 @@ thermal_step() {
 
     is_int "$t" || { _th_ceil=$cap; return 0; }
     is_num "$cap" || cap=0
+    # 智能温控总开关(THERMAL_ENABLE)：关闭时不做温度闭环降流，天花板=当前功率上限(cap)，直接放行
+    if [ "${THERMAL_ENABLE:-0}" != "1" ]; then
+        _th_ceil=$cap; _th_pred=$t; ith_cur=$cap
+        write_thermal_file
+        return 0
+    fi
     [ "$cap" -le 0 ] && { _th_ceil=0; _th_pred=$t; write_thermal_file; return 0; }
     is_num "$floor" || floor=910
     is_num "$target" || target=450
@@ -1339,7 +1345,7 @@ else
     _ht_active=$?
 fi
 log "STARTUP_CLEANUP stale forces"
-if [ "$_ht_active" = "0" ]; then
+if [ "${HIGH_TEMP_FALLBACK_ENABLE:-0}" = "1" ] && [ "$_ht_active" = "0" ]; then
     high_temp_hold=1
     high_temp_logged=1
     if is_int "$_init_temp" && [ "$_init_temp" -ge "$ENGAGE_MAX_TEMP" ]; then
@@ -1620,7 +1626,7 @@ while true; do
         failsafe_since_ms=0
         failsafe_last_hit_ms=0
     fi
-    if [ "$g_temp" -ge "$ENGAGE_MAX_TEMP" ]; then
+    if [ "${HIGH_TEMP_FALLBACK_ENABLE:-0}" = "1" ] && [ "$g_temp" -ge "$ENGAGE_MAX_TEMP" ]; then
         if [ "$engaged" = "1" ]; then
             log "HIGH_TEMP_RELEASE temp=$g_temp >= $ENGAGE_MAX_TEMP (proto=$active_proto) -> stock"
             csv "$(date +%s.%N),$g_soc,$g_vbat_mv,$g_ibat_ma,$g_temp,$g_vbus_mv,$g_chgtype,$target_current,HIGH_TEMP_RELEASE"
