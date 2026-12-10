@@ -613,7 +613,7 @@
     var isBypass = d.CTL_PHASE === "bypass" || d.PLC_BYPASS === "1";
 
     state.status = d;
-    $("verText").textContent = d.MOD_VERSION || "—";
+    if ($("verText")) $("verText").textContent = d.MOD_VERSION || "—";
 
     var ph = PHASE_MAP[d.CTL_PHASE] || { text: d.CTL_PHASE || "未知", cls: "offline" };
     var pill = $("phasePill");
