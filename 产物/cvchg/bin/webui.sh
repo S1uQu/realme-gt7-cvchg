@@ -93,9 +93,6 @@ do_clear_kernel_hooks() {
         [ -w "$CVCHG_PARAM_DIR/warm_hook" ] && echo 0 > "$CVCHG_PARAM_DIR/warm_hook" 2>/dev/null || true
         [ -w "$CVCHG_PARAM_DIR/pdo_hook" ] && echo 0 > "$CVCHG_PARAM_DIR/pdo_hook" 2>/dev/null || true
     fi
-    if type shell_temp_inject_clear >/dev/null 2>&1; then
-        shell_temp_inject_clear
-    fi
     return 0
 }
 
@@ -451,10 +448,6 @@ EOF
     echo "PPS_DIS_ACTIVE=$pps_dis_act"
     echo "PPS_DIS_VAL=$pps_dis_val"
     local sh_inj_ok=0 sh_inj_act=0 plc_buck_ok=0 plc_buck_act=0
-    if find_shell_back_tz && [ -w "$_SHELL_BACK_TZ/emul_temp" ]; then
-        sh_inj_ok=1
-    fi
-    shell_temp_inject_active && sh_inj_act=1
     if [ -e "$VOT/PLC_FORCE_BUCK/force_active" ] && [ -e "$VOT/PLC_FORCE_BUCK/force_val" ]; then
         plc_buck_ok=1
     fi
@@ -463,15 +456,11 @@ EOF
     echo "LAST_TARGET_MA=${last_target:-0}"
     echo "TIMER_COUNT=${timer_count:-0}"
     echo "DROP_COUNT=${st_drop_count:-0}"
-    echo "SHELL_INJECT_NODE_OK=$sh_inj_ok"
-    echo "SHELL_INJECT_ACTIVE=$sh_inj_act"
     echo "PLC_FORCE_BUCK_NODE_OK=$plc_buck_ok"
     echo "PLC_FORCE_BUCK_ACTIVE=$plc_buck_act"
 
     echo "CFG_THERMAL_TARGET=$THERMAL_TARGET"
     echo "CFG_DERATE_FLOOR_MA=$DERATE_FLOOR_MA"
-    echo "CFG_SHELL_TEMP_INJECT=$SHELL_TEMP_INJECT"
-    echo "CFG_SHELL_TEMP_INJECT_VAL=$SHELL_TEMP_INJECT_VAL"
     echo "CFG_BYPASS_FORCE_BUCK=$BYPASS_FORCE_BUCK"
     echo "CFG_THERMAL_ENABLE=$THERMAL_ENABLE"
     echo "CFG_HIGH_TEMP_FALLBACK_ENABLE=$HIGH_TEMP_FALLBACK_ENABLE"
@@ -770,9 +759,6 @@ cmd_set_conf() {
         fi
     fi
 
-    if [ "$SHELL_TEMP_INJECT" = "0" ] && [ "$ZW_PID" = "0" ]; then
-        shell_temp_inject_clear
-    fi
 
     webui_lock_release
     printf 'RESULT=ok\nCODE=ok\nREPLUG_REQUIRED=%s\nDEFERRED_HIGH_TEMP=%s\n' "$replug" "$deferred_ht"

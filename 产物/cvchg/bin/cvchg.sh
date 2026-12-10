@@ -136,8 +136,6 @@ full_hook_on=0
 ladder_hook_on=0
 warm_hook_on=0
 pdo_hook_on=0
-shell_inject_on=0
-shell_inject_val_last=""
 ladder_dead=0
 ladder_fail_logged=0
 ladder_health_ms=0
@@ -650,13 +648,10 @@ apply_forces() {
 release_all() {
     local mode=${1:-full}
     clear_kernel_hooks
-    shell_temp_inject_clear
     full_hook_on=0
     ladder_hook_on=0
     warm_hook_on=0
     pdo_hook_on=0
-    shell_inject_on=0
-    shell_inject_val_last=""
     force_check_ms=0
     ladder_mv_last=""
     ladder_fail_logged=0
@@ -1272,13 +1267,10 @@ timer_reset() {
 cleanup_done=0
 cleanup() {
     clear_kernel_hooks
-    shell_temp_inject_clear
     full_hook_on=0
     ladder_hook_on=0
     warm_hook_on=0
     pdo_hook_on=0
-    shell_inject_on=0
-    shell_inject_val_last=""
     [ "$cleanup_done" = "1" ] && return 0
     cleanup_done=1
     log "CLEANUP"
@@ -1458,7 +1450,7 @@ while true; do
         read_val "$CVCHG_PARAM_DIR/puc_stat"; _ps=$_rv
         read_val "$CVCHG_PARAM_DIR/warm_stat"; _ws=$_rv
         read_val "$CVCHG_PARAM_DIR/pdo_stat"; _pds=$_rv
-        log "HEALTH tick hook_on=$ladder_hook_on full_on=$full_hook_on warm_on=$warm_hook_on pdo_on=$pdo_hook_on sh_inj=$shell_inject_on plc=$plc_hold type=$g_chgtype temp=$g_temp soc=$g_soc puc_stat=[$_ps] warm_stat=[$_ws] pdo_stat=[$_pds]"
+        log "HEALTH tick hook_on=$ladder_hook_on full_on=$full_hook_on warm_on=$warm_hook_on pdo_on=$pdo_hook_on plc=$plc_hold type=$g_chgtype temp=$g_temp soc=$g_soc puc_stat=[$_ps] warm_stat=[$_ws] pdo_stat=[$_pds]"
         ladder_health
     fi
     if [ "$g_online" != "1" ]; then
@@ -1639,13 +1631,10 @@ while true; do
             ht_hold_set
         else
             clear_kernel_hooks
-            shell_temp_inject_clear
             full_hook_on=0
             ladder_hook_on=0
             warm_hook_on=0
             pdo_hook_on=0
-            shell_inject_on=0
-            shell_inject_val_last=""
         fi
         high_temp_hold=1
         write_state_file
@@ -1664,13 +1653,10 @@ while true; do
                 release_all
             else
                 clear_kernel_hooks
-                shell_temp_inject_clear
                 full_hook_on=0
                 ladder_hook_on=0
                 warm_hook_on=0
                 pdo_hook_on=0
-                shell_inject_on=0
-                shell_inject_val_last=""
             fi
             write_state_file
             sleep 5

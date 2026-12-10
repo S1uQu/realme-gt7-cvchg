@@ -786,7 +786,8 @@
     }
     if (clearHint) clearHint.hidden = !zwUp;
 
-    // Tab 3 诊断指标（8 格：3 进程 + 电池 + 3 内核钩子 + 掉压保护）
+    // 诊断页已移除；元素不存在则整段跳过
+    if ($("pidSvc")) {
     $("pidSvc").textContent = svcUp ? d.SVC_PID : "未运行";
     $("pidZw").textContent = zwUp ? d.ZW_PID : "未运行";
     $("pidCw").textContent = cwUp ? d.CW_PID : "空闲";
@@ -851,6 +852,7 @@
       : (d.CTL_PHASE === "bus_drop" ? "掉 5V 释放中"
       : (dropCnt > 0 ? "已触发重接管保护" : (zwUp ? "本次会话正常" : "待机")));
     renderKvTwoLine($("dropState"), dropCnt + " / " + maxRe + " 次", dropSub);
+    }
 
     if (state.tab === "overview" && !state.csvLoaded && !state.csvLoading) {
       triggerLoadDiag(true);
@@ -1023,6 +1025,7 @@
 
   function renderNodesFromLines(lines) {
     var host = $("nodesList");
+    if (!host) return;
     var mmiVal = null;
     var favs = [];
     var effMap = {};
