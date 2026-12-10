@@ -283,30 +283,6 @@
       <section class="miuix-card">
         <div class="card-head">
           <div>
-            <h2>壳温注入</h2>
-            <p>仅向 shell_back 热区写 emul_temp，避免高目标温时壳温高出电芯撞破 50°C WARM 掉 5V；不影响电芯/CPU 热保护，高温/拔线/退出自动写 0 还原</p>
-          </div>
-        </div>
-        <div class="miuix-row compact">
-          <div class="row-text">
-            <div class="row-title-line">
-              <b>壳温注入（给壳温一个假温度）</b>
-              <small class="node-pill" id="shellInjectPill">—</small>
-            </div>
-          </div>
-          <button class="miuix-switch" id="shellInjectSwitch" type="button" role="switch" aria-checked="false"><span></span></button>
-        </div>
-        <div class="form-grid" style="margin-top:10px">
-          <label class="field" style="grid-column:1/-1">
-            <span>自定义注入壳温（℃）</span>
-            <input id="inShellInjectVal" type="number" step="0.5" min="35" max="45">
-          </label>
-        </div>
-      </section>
-
-      <section class="miuix-card">
-        <div class="card-head">
-          <div>
             <h2>系统旁路供电增强</h2>
             <p>开启系统/游戏助手旁路充电时模块会自动释放强控交还原厂；若三方 UFCS/PPS 在 ≤95% 电量下被原厂拉入 CP 策略继续慢充（~850 mA），可开启强制 Buck 立即 0W 断充</p>
           </div>
@@ -350,6 +326,37 @@
         </div>
       </section>
 
+      <details class="miuix-card collapsible">
+        <summary class="card-head accordion-head">
+          <div>
+            <h2>进阶参数（一般不用动）</h2>
+            <p>以下为内核钩子、电流上限/收尾/重连、防超时、PID、过压阈值等高级项，普通用户无需改动；点开才显示</p>
+          </div>
+          <span class="accordion-chev" aria-hidden="true">▾</span>
+        </summary>
+      <section class="miuix-card">
+        <div class="card-head">
+          <div>
+            <h2>壳温注入</h2>
+            <p>仅向 shell_back 热区写 emul_temp，避免高目标温时壳温高出电芯撞破 50°C WARM 掉 5V；不影响电芯/CPU 热保护，高温/拔线/退出自动写 0 还原</p>
+          </div>
+        </div>
+        <div class="miuix-row compact">
+          <div class="row-text">
+            <div class="row-title-line">
+              <b>壳温注入（给壳温一个假温度）</b>
+              <small class="node-pill" id="shellInjectPill">—</small>
+            </div>
+          </div>
+          <button class="miuix-switch" id="shellInjectSwitch" type="button" role="switch" aria-checked="false"><span></span></button>
+        </div>
+        <div class="form-grid" style="margin-top:10px">
+          <label class="field" style="grid-column:1/-1">
+            <span>自定义注入壳温（℃）</span>
+            <input id="inShellInjectVal" type="number" step="0.5" min="35" max="45">
+          </label>
+        </div>
+      </section>
       <section class="miuix-card">
         <div class="card-head">
           <div>
@@ -392,14 +399,6 @@
         </div>
       </section>
 
-      <details class="miuix-card collapsible">
-        <summary class="card-head accordion-head">
-          <div>
-            <h2>进阶参数（一般不用动）</h2>
-            <p>以下为电流上限/收尾/重连、防超时、PID、过压阈值等高级项，普通用户无需改动；点开才显示</p>
-          </div>
-          <span class="accordion-chev" aria-hidden="true">▾</span>
-        </summary>
       <section class="miuix-card">
         <div class="card-head">
           <div>
