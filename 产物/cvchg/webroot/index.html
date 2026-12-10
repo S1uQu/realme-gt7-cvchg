@@ -145,7 +145,6 @@
         <div class="card-head">
           <div>
             <h2>充电会话曲线</h2>
-            <p>全部历史充电会话的趋势预览、导出与手动删除管理</p>
           </div>
           <div class="head-btns">
             <button class="text-btn danger" id="deleteCsvBtn" type="button">删除</button>
@@ -210,7 +209,6 @@
         <div class="card-head">
           <div>
             <h2>协议与实验策略</h2>
-            <p>控制协议握手开关与分支伪插拔策略（协议变更需重新拔插生效）</p>
           </div>
         </div>
 
@@ -256,7 +254,6 @@
         <div class="card-head">
           <div>
             <h2>智能温控</h2>
-            <p>打开后：电池温度高了，模块自动把充电电流收小一点帮它降温，稳在下面“想稳定在多少度”。关掉：不看温度、一直按最大功率充（更猛也更热）。默认关闭。</p>
           </div>
         </div>
         <div class="miuix-row compact">
@@ -284,7 +281,6 @@
         <div class="card-head">
           <div>
             <h2>系统旁路供电增强</h2>
-            <p>开启系统/游戏助手旁路充电时模块会自动释放强控交还原厂；若三方 UFCS/PPS 在 ≤95% 电量下被原厂拉入 CP 策略继续慢充（~850 mA），可开启强制 Buck 立即 0W 断充</p>
           </div>
         </div>
         <div class="miuix-row compact">
@@ -302,7 +298,6 @@
         <summary class="card-head accordion-head">
           <div>
             <h2>进阶参数（一般不用动）</h2>
-            <p>以下为内核钩子、电流上限/收尾/重连、防超时、PID、过压阈值等高级项，普通用户无需改动；点开才显示</p>
           </div>
           <span class="accordion-chev" aria-hidden="true">▾</span>
         </summary>
@@ -310,7 +305,6 @@
         <div class="card-head">
           <div>
             <h2>壳温注入</h2>
-            <p>仅向 shell_back 热区写 emul_temp，避免高目标温时壳温高出电芯撞破 50°C WARM 掉 5V；不影响电芯/CPU 热保护，高温/拔线/退出自动写 0 还原</p>
           </div>
         </div>
         <div class="miuix-row compact">
@@ -333,7 +327,6 @@
         <div class="card-head">
           <div>
             <h2>内核钩子开关</h2>
-            <p>开关绑定配置意图，由控制器仅在接管期热同步启用；未插电/高温/释放时内核自动清零</p>
           </div>
         </div>
         <div class="miuix-row compact">
@@ -375,7 +368,6 @@
         <div class="card-head">
           <div>
             <h2>电流上限 / 收尾 / 重连</h2>
-            <p>CAP_MAX 范围 500–13700 mA，按充电器实际协商功率自适应，最高支持至 13636 mA（约 124W）；PPS 受 PPS_CAP_MAX 限制</p>
           </div>
         </div>
         <div class="form-grid">
@@ -406,7 +398,6 @@
         <div class="card-head">
           <div>
             <h2>防超时断充参数</h2>
-            <p>仅 UFCS 在高流非温控态检测到适配器降档时按需触发（不对 PPS 触发，含重协商宽限防误判）</p>
           </div>
         </div>
         <div class="form-grid">
@@ -437,7 +428,6 @@
         <summary class="card-head accordion-head">
           <div>
             <h2>进阶控制参数</h2>
-            <p>电压环（恒压）PID 与计时/采样参数——与温控闭环无关；一般无需改动</p>
           </div>
           <span class="accordion-chev" aria-hidden="true">▾</span>
         </summary>
@@ -497,7 +487,6 @@
         <div class="card-head">
           <div>
             <h2>高压与过压保护阈值</h2>
-            <p>默认锁定安全基线（含 PPS 4550mV 与 Failsafe 4575mV），解锁后可修改</p>
           </div>
           <button class="miuix-switch" id="unlockHvSwitch" type="button" role="switch" aria-checked="false" aria-label="解锁高压参数"><span></span></button>
         </div>
@@ -554,7 +543,6 @@
         <div class="card-head">
           <div>
             <h2>进程与内核钩子</h2>
-            <p>运行守护与 kprobe 拦截计数</p>
           </div>
         </div>
         <div class="kv-grid">
@@ -586,7 +574,6 @@
         <div class="card-head">
           <div>
             <h2>运行日志</h2>
-            <p>cvchg.log</p>
           </div>
           <div class="head-btns">
             <button class="text-btn" id="exportLogBtn" type="button">导出</button>
