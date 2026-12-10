@@ -89,6 +89,8 @@ drop_lo_since_ms=0
 _gate_log_ms=0
 last_timer_reset_ms=0
 timer_reset_count=0
+reopen_attempts=0
+last_reopen_ms=0
 adapter_peak_ibat=0
 throttle_hits=0
 renegotiate_until_ms=0
@@ -519,24 +521,6 @@ sync_kernel_hooks() {
     else
         pdo_hook_on=0
     fi
-
-    # ---- shell_back 壳温注入（仅插电控充、非高温、非 failsafe、非满充、非 SVOOC 且开关启用时生效）----
-    if [ "$warm_allow" = "1" ] && [ "$SHELL_TEMP_INJECT" = "1" ]; then
-        if [ "$shell_inject_on" != "1" ] || [ "$SHELL_TEMP_INJECT_VAL" != "$shell_inject_val_last" ] || ! shell_temp_inject_active; then
-            if shell_temp_inject_set "$SHELL_TEMP_INJECT_VAL"; then
-                shell_inject_on=1
-                shell_inject_val_last=$SHELL_TEMP_INJECT_VAL
-                log "SHELL_INJECT on val=$SHELL_TEMP_INJECT_VAL tz=${_SHELL_BACK_TZ:-NA} (shell_back emul_temp)"
-            fi
-        fi
-    else
-        if [ "$shell_inject_on" = "1" ] || [ -f "$SHELL_INJECT_FILE" ]; then
-            shell_temp_inject_clear
-            shell_inject_on=0
-            shell_inject_val_last=""
-            log "SHELL_INJECT off cfg=$SHELL_TEMP_INJECT online=$g_online temp=$g_temp type=$g_chgtype fs=$failsafe_latched full=$done_full"
-        fi
-    fi
 }
 # 计算本拍生效的单芯电压阈值（纯计算，无持久化）
 compute_eff_thresholds() {
@@ -727,6 +711,8 @@ release_all() {
     else
         thermal_init=0
         dropped_to_5v=0
+        reopen_attempts=0
+        last_reopen_ms=0
         target_current=0
         thermal_drop_ms=0
         ceiling=0
@@ -1820,6 +1806,8 @@ while true; do
             log "DROP_RESET drop_count=$drop_count -> 0 (temp=$g_temp ref_t=$drop_temp_ref soc=$g_soc ref_soc=$drop_soc_ref)"
             drop_count=0
             drop_limit_logged=0
+            reopen_attempts=0
+            last_reopen_ms=0
             drop_soc_ref=$g_soc
             drop_temp_ref=$g_temp
             last_drop_ms=$now
@@ -1840,6 +1828,22 @@ while true; do
             if [ "$engaged" = "1" ]; then
                 log "unsupported protocol type=$g_chgtype -> release"
                 release_and_sync_proto
+            fi
+            # 自动重开快充：掉5V后若已冷却(降温>=3℃ 或 <=40℃)且间隔>=90s、未超5次，主动伪插拔重协商把快充拉回来
+            if [ "$dropped_to_5v" = "1" ] && [ "$g_online" = "1" ] && [ "$reopen_attempts" -lt 5 ]; then
+                _cooled=0
+                [ "$g_temp" -gt 0 ] && [ $(( drop_temp_ref - g_temp )) -ge 30 ] && _cooled=1
+                [ "$g_temp" -gt 0 ] && [ "$g_temp" -le 430 ] && _cooled=1
+                if [ "$_cooled" = "1" ] && { [ "$last_reopen_ms" -eq 0 ] || [ $(( now - last_reopen_ms )) -ge 90000 ]; }; then
+                    reopen_attempts=$((reopen_attempts + 1))
+                    drop_count=0
+                    log "REOPEN_FASTCHG try=$reopen_attempts temp=$g_temp ref_t=$drop_temp_ref since_drop=$(( now - last_drop_ms ))ms -> pseudo-replug"
+                    csv "$(date +%s.%N),$g_soc,$g_vbat_mv,$g_ibat_ma,$g_temp,$g_vbus_mv,$g_chgtype,$target_current,REOPEN_TRY"
+                    timer_reset "reopen"
+                    last_reopen_ms=$(now_ms)
+                    write_state_file
+                    continue
+                fi
             fi
             write_state_file
             sleep 5
@@ -1901,6 +1905,8 @@ while true; do
         gauge_slow_mode=0
         if [ "$dropped_to_5v" = "1" ]; then
             dropped_to_5v=0
+            reopen_attempts=0
+            last_reopen_ms=0
             # 重接管保留温控积分 ith_cur，仅将滑动窗口基准重置为当前温度（无 t_prev=0 炸弹）
             thermal_reset_window "$g_temp" "$pid_last_ms"
             log "RE-ENGAGE drop=$drop_count max=$MAX_REENGAGE type=$g_chgtype soc=$g_soc vbat=$g_vbat_mv ith=$ith_cur target=$target_current"

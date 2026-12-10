@@ -29,7 +29,7 @@
         </div>
         <div class="title-wrap">
           <h1>恒压充电模块</h1>
-          <p class="subtitle">realme GT7 · RMX6688 <span class="dot">·</span> <span id="verText">—</span></p>
+          <p class="subtitle"><span id="verText">—</span></p>
         </div>
       </div>
       <div class="topbar-actions">
@@ -79,7 +79,7 @@
             <div class="soc-ring" id="socRing" style="--soc:0">
               <div class="soc-ring-inner">
                 <b id="socRingVal">—</b>
-                <small>UI%</small>
+                <small>电量%</small>
               </div>
             </div>
           </div>
@@ -99,15 +99,15 @@
             <b class="tele-val"><span id="tempVal">—</span> <small>°C</small></b>
           </div>
           <div class="tele-item">
-            <span>VBUS / 适配器</span>
+            <span>适配器电压</span>
             <b class="tele-val"><span id="vbusVal">—</span> <small id="vbusUnit">mV</small></b>
           </div>
           <div class="tele-item">
-            <span>动态 Cap / 温限</span>
+            <span>电流上限(温控)</span>
             <b class="tele-val"><span id="capVal">—</span> <small>mA</small></b>
           </div>
           <div class="tele-item">
-            <span>目标电流 / Reset</span>
+            <span>目标电流</span>
             <b class="tele-val"><span id="targetVal">—</span> <small id="targetUnit">mA</small></b>
           </div>
         </div>
@@ -116,8 +116,8 @@
       <section class="miuix-card">
         <div class="card-head">
           <div>
-            <h2>智能温控（闭环）</h2>
-            <p id="curveSummary">临界阻尼速度型 PI + 稳态死区与 Anti-Windup，平滑稳在目标温度</p>
+            <h2>智能温控</h2>
+            <p id="curveSummary">自动按温度调节电流，把电池温度稳在目标附近</p>
           </div>
           <span class="badge" id="curveCeilBadge">当前上限 —</span>
         </div>
@@ -148,6 +148,7 @@
           </div>
           <div class="head-btns">
             <button class="text-btn danger" id="deleteCsvBtn" type="button">删除</button>
+            <button class="text-btn danger" id="deleteAllCsvBtn" type="button">全部删除</button>
             <button class="text-btn" id="exportCsvBtn" type="button">导出到 Download</button>
           </div>
         </div>
@@ -170,7 +171,7 @@
           <span>点数 —</span>
           <span>峰值功率 —</span>
           <span>峰值温度 —</span>
-          <span>Reset —</span>
+          <span>复位 —</span>
         </div>
         <div class="csv-chart-wrap csv-chart-clickable" id="csvChartTrigger" role="button" tabindex="0" aria-label="打开充电会话曲线详细分析">
           <svg id="csvSvg" viewBox="0 0 340 150" preserveAspectRatio="none"></svg>
@@ -194,7 +195,7 @@
           <button class="miuix-btn tinted" id="restartSvcBtn" type="button">重启控制服务</button>
           <button class="miuix-btn danger-tinted" id="stopClearBtn" type="button">停用并释放节点</button>
           <button class="miuix-btn neutral" id="clearNodesBtn" type="button">
-            <span class="btn-label">仅清强控节点/MMI</span>
+            <span class="btn-label">仅清强控节点</span>
             <small class="btn-hint" id="clearNodesHint" hidden>充电中请先停止接管</small>
           </button>
           <button class="miuix-btn neutral" id="resetConfBtn" type="button">恢复默认配置</button>
@@ -254,26 +255,26 @@
       <section class="miuix-card">
         <div class="card-head">
           <div>
-            <h2>进程与内核钩子</h2>
+            <h2>运行状态</h2>
           </div>
         </div>
         <div class="kv-grid">
-          <div class="kv-cell"><span>service.sh PID</span><b id="pidSvc">—</b></div>
-          <div class="kv-cell"><span>cvchg.sh PID</span><b id="pidZw">—</b></div>
-          <div class="kv-cell"><span>charger_wait PID</span><b id="pidCw">—</b></div>
-          <div class="kv-cell"><span>电池 SOH / 容量</span><b id="battSoh">—</b></div>
-          <div class="kv-cell"><span>WARM 温区 (44→50°C)</span><b id="warmState">—</b></div>
-          <div class="kv-cell"><span>满充票拦截 (full)</span><b id="fullHookState">—</b></div>
-          <div class="kv-cell"><span>阶梯钩子 (ladder)</span><b id="ladderState">—</b></div>
-          <div class="kv-cell"><span>掉 5V / 重接管</span><b id="dropState">—</b></div>
+          <div class="kv-cell"><span>控制服务</span><b id="pidSvc">—</b></div>
+          <div class="kv-cell"><span>充电控制器</span><b id="pidZw">—</b></div>
+          <div class="kv-cell"><span>充电等待</span><b id="pidCw">—</b></div>
+          <div class="kv-cell"><span>电池健康 / 容量</span><b id="battSoh">—</b></div>
+          <div class="kv-cell"><span>高温档放宽 (44→50℃)</span><b id="warmState">—</b></div>
+          <div class="kv-cell"><span>防误判满充</span><b id="fullHookState">—</b></div>
+          <div class="kv-cell"><span>防提前掉5V</span><b id="ladderState">—</b></div>
+          <div class="kv-cell"><span>掉5V / 重连</span><b id="dropState">—</b></div>
         </div>
       </section>
 
       <section class="miuix-card">
         <div class="card-head">
           <div>
-            <h2>Votable 节点与 MMI 监视</h2>
-            <p id="nodesSubtitle">9 个核心强控节点实时状态</p>
+            <h2>充电节点状态</h2>
+            <p id="nodesSubtitle">充电关键节点的实时状态</p>
           </div>
           <button class="text-btn" id="reloadNodesBtn" type="button">刷新节点</button>
         </div>
@@ -288,6 +289,7 @@
             <h2>运行日志</h2>
           </div>
           <div class="head-btns">
+            <button class="text-btn danger" id="clearLogBtn" type="button">清除</button>
             <button class="text-btn" id="exportLogBtn" type="button">导出</button>
             <button class="text-btn" id="reloadLogBtn" type="button">刷新</button>
           </div>
@@ -389,7 +391,7 @@
         <button type="button" class="chip-btn series-chip active" data-series="power"><i class="lg-dot lg-pwr"></i><span>功率 W</span></button>
         <button type="button" class="chip-btn series-chip active" data-series="current"><i class="lg-dot lg-curr"></i><span>电流 mA</span></button>
         <button type="button" class="chip-btn series-chip active" data-series="temp"><i class="lg-dot lg-temp"></i><span>温度 °C</span></button>
-        <button type="button" class="chip-btn series-chip" data-series="soc"><i class="lg-dot lg-soc"></i><span>SOC %</span></button>
+        <button type="button" class="chip-btn series-chip" data-series="soc"><i class="lg-dot lg-soc"></i><span>电量 %</span></button>
         <button type="button" class="chip-btn series-chip" data-series="vbat"><i class="lg-dot lg-vbat"></i><span>电压 V</span></button>
       </div>
 
@@ -402,7 +404,7 @@
 
       <div class="kv-grid csv-kpi-grid" id="csvDetailGrid"></div>
 
-      <p class="csv-detail-note" id="csvDetailNote">注：充入容量与能量基于采样间隔梯形积分（自动跳过 &gt;60s 异常间隔），等效容量需满足 ≥20 采样且 ΔSOC ≥ 20%，受后台负载及库仑计误差影响仅供参考。</p>
+      <p class="csv-detail-note" id="csvDetailNote">注：容量、能量为估算值，仅供参考。</p>
     </div>
   </div>
 

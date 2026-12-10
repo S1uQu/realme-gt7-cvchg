@@ -633,27 +633,27 @@
 
     var protoName = PROTO_MAP[d.CHARGE_TYPE] || ("type=" + d.CHARGE_TYPE);
     $("protoChip").textContent = "协议 " + protoName;
-    $("socChip").textContent = "真实SOC " + (d.BATT_SOC || "—") + "%";
+    $("socChip").textContent = "电量 " + (d.UI_SOC || d.BATT_SOC || "—") + "%";
     var hookLoaded0 = d.HOOK_LOADED === "1";
     if (!hookLoaded0) {
-      $("hookChip").textContent = "钩子 未加载";
+      $("hookChip").textContent = "加速 未加载";
     } else if (isHt) {
-      $("hookChip").textContent = "钩子 高温退回";
+      $("hookChip").textContent = "加速 高温暂停";
     } else if (isBypass) {
-      $("hookChip").textContent = "钩子 旁路让渡";
+      $("hookChip").textContent = "加速 旁路让出";
     } else {
       var activeHooks = [];
-      if (d.WARM_HOOK === "1") activeHooks.push("WARM");
+      if (d.WARM_HOOK === "1") activeHooks.push("高温档");
       if (d.LADDER_HOOK === "1") activeHooks.push("阶梯");
       if (d.FULL_HOOK === "1") activeHooks.push("满充(" + fullBlocked(d) + ")");
       if (activeHooks.length === 1 && d.WARM_HOOK === "1") {
-        $("hookChip").textContent = "WARM 50°C";
+        $("hookChip").textContent = "高温档 50℃";
       } else if (activeHooks.length > 0) {
-        $("hookChip").textContent = "钩子 " + activeHooks.join("·");
+        $("hookChip").textContent = "加速 " + activeHooks.join("·");
       } else if (d.CFG_FULL_HOOK_ENABLE === "1" || d.CFG_LADDER_HOOK_ENABLE === "1") {
-        $("hookChip").textContent = "钩子 待接管";
+        $("hookChip").textContent = "加速 待接管";
       } else {
-        $("hookChip").textContent = "钩子 自动待机";
+        $("hookChip").textContent = "加速 待机";
       }
     }
 
@@ -1106,6 +1106,7 @@
   function updateCsvActionButtons(hasCsv) {
     if ($("exportCsvBtn")) $("exportCsvBtn").disabled = !hasCsv;
     if ($("deleteCsvBtn")) $("deleteCsvBtn").disabled = !hasCsv;
+    if ($("deleteAllCsvBtn")) $("deleteAllCsvBtn").disabled = !hasCsv;
   }
 
   function renderCsvSelectFromLinesRaw(csvLines, key) {
@@ -1862,6 +1863,34 @@
     return true;
   }
 
+  function requestDeleteAllCsv() {
+    if (state.busy) return;
+    openModal("删除全部记录", "确认删除所有历史充电曲线记录？当前正在记录的那一条会保留。此操作不可撤销。", function () {
+      enqueueMutation(async function () {
+        setBusy(true);
+        try {
+          var res = await execAsync(sh("csv_delete_all"));
+          var kv = parseKV(res.out);
+          if (!isCmdOk(res, kv)) { toast(formatCmdError(res, kv, "删除失败")); return; }
+          var n = kv.COUNT || "0";
+          lastCsvListKey = null;
+          closeCsvModal();
+          closeCsvSheet();
+          var sel = $("csvSelect");
+          if (sel) sel.value = "";
+          resetCsvUiEmpty();
+          updateCsvActionButtons(false);
+          if ($("csvSelectValue")) $("csvSelectValue").textContent = "—";
+          if ($("csvSelectSummary")) $("csvSelectSummary").textContent = "暂无充电会话记录";
+          await loadDiag(true);
+          toast("已删除 " + n + " 条记录");
+        } finally {
+          setBusy(false);
+        }
+      });
+    });
+  }
+
   function requestDeleteCsv(filename) {
     if (state.busy) return;
     if (!filename || !isValidCsvName(filename)) {
@@ -2396,7 +2425,7 @@
         toast("充电中请先停止接管");
         return;
       }
-      openModal("仅清强控节点 / MMI", "会清空 FV_MAX/CHG_DISABLE 等强制写入节点并释放控制（仅在非充电接管期可用），确定继续？", function () {
+      openModal("仅清强控节点", "会清空 FV_MAX/CHG_DISABLE 等强制写入节点并释放控制（仅在非充电接管期可用），确定继续？", function () {
         enqueueMutation(async function () {
           setBusy(true);
           mutationGen++;
@@ -2572,6 +2601,7 @@
     onEl("deleteCsvBtn", "click", function () {
       requestDeleteCsv($("csvSelect").value);
     });
+    onEl("deleteAllCsvBtn", "click", requestDeleteAllCsv);
     onEl("csvModalBackdrop", "click", function (e) {
       if (e.target === $("csvModalBackdrop")) closeCsvModal();
     });
@@ -2666,6 +2696,22 @@
         var kv2 = parseKV(res2.out);
         toast(isCmdOk(res2, kv2) ? ("已导出: " + kv2.PATH) : formatCmdError(res2, kv2, "导出失败"));
       } finally { setBusy(false); }
+    });
+
+    onEl("clearLogBtn", "click", function () {
+      if (state.busy) return;
+      openModal("清除日志", "确认清除全部运行日志？此操作不可撤销。", function () {
+        enqueueMutation(async function () {
+          setBusy(true);
+          try {
+            var r = await execAsync(sh("clear_log"));
+            var kv = parseKV(r.out);
+            if (!isCmdOk(r, kv)) { toast(formatCmdError(r, kv, "清除失败")); return; }
+            await loadLogs();
+            toast("日志已清除");
+          } finally { setBusy(false); }
+        });
+      });
     });
 
     var fBtns = $("logFilters").querySelectorAll(".chip-btn");

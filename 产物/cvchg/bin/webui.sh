@@ -906,6 +906,13 @@ cmd_logs() {
     fi
 }
 
+# 清除运行日志（截断当前日志与轮转旧日志）
+cmd_clear_log() {
+    : > "$LOGFILE" 2>/dev/null || { printf 'RESULT=err\nCODE=write_failed\nERR=write_failed\n'; return 1; }
+    for f in "$LOGFILE".1 "$LOGFILE".2; do [ -f "$f" ] && : > "$f" 2>/dev/null; done
+    printf 'RESULT=ok\nCODE=ok\n'
+}
+
 safe_csv_path() {
     local bn=$1
     validate_csv_name "$bn" || return 1
@@ -1082,6 +1089,32 @@ cmd_csv_delete() {
     printf 'RESULT=ok\nCODE=ok\nFILE=%s\n' "$bn"
 }
 
+# 删除全部历史充电曲线（保留当前正在记录的那一条）
+cmd_csv_delete_all() {
+    local active_csv="" sk sv deleted=0 skip=0 f bn
+    local SVC_PID=0 ZW_PID=0 CW_PID=0
+    find_module_pids "$MODDIR"
+    if [ "$ZW_PID" != "0" ] && [ -r "$STATEFILE" ]; then
+        while IFS='=' read -r sk sv || [ -n "$sk" ]; do
+            if [ "$sk" = "CSV_FILE" ]; then
+                trim_str "$sv"; active_csv=${_ts##*/}; break
+            fi
+        done < "$STATEFILE"
+    fi
+    for f in "$LOGDIR"/cvchg-run-*.csv "$LOGDIR"/cvchg-run-*.csv.gz; do
+        [ -f "$f" ] || continue
+        bn=${f##*/}
+        validate_csv_name "$bn" || continue
+        if [ -n "$active_csv" ] && [ "$bn" = "$active_csv" ]; then
+            skip=$((skip + 1))
+            continue
+        fi
+        rm -f -- "$f" 2>/dev/null && deleted=$((deleted + 1))
+    done
+    rm -f "$CSV_CACHE" 2>/dev/null || true
+    printf 'RESULT=ok\nCODE=ok\nCOUNT=%s\nSKIPPED=%s\n' "$deleted" "$skip"
+}
+
 cmd_export() {
     local kind=$1 arg=$2 src dstdir="/sdcard/Download/cvchg"
     mkdir -p "$dstdir" 2>/dev/null || { printf 'RESULT=err\nCODE=mkdir_failed\nERR=mkdir_failed\n'; return 1; }
@@ -1115,8 +1148,10 @@ case "$sub" in
     restart_service) cmd_restart_service ;;
     set_hook)        cmd_set_hook "$1" "$2" ;;
     logs)            cmd_logs "$1" ;;
+    clear_log)       cmd_clear_log ;;
     csv_read)        cmd_csv_read "$1" ;;
     csv_delete)      cmd_csv_delete "$1" ;;
+    csv_delete_all)  cmd_csv_delete_all ;;
     export)          cmd_export "$1" "$2" ;;
     *)
         printf 'RESULT=err\nCODE=unknown_cmd\nERR=unknown_cmd\nDETAIL=%s\n' "$sub"
