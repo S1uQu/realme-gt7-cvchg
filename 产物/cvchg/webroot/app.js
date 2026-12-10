@@ -83,43 +83,10 @@
 
   // Tab 2 全部表单字段统一定义：[confKey, inputId, label, scale, defaultVal, isHv]
   var FORM_FIELDS = [
-    ["THERMAL_TARGET",          "inThermalTarget",    "想稳定在多少度(°C)",        10, 450,   false],
-    ["DERATE_FLOOR_MA",         "inThermalFloor",     "温度高时最低降到多少电流",   1,  910,   false],
-    ["SHELL_TEMP_INJECT_VAL",   "inShellInjectVal",   "自定义注入壳温",           10, 360,   false],
-    ["ENGAGE_MAX_TEMP",         "inEngageMaxTemp",    "到多少度就交回原厂(°C)",     10, 500,   false],
-    ["ENGAGE_RESUME_TEMP",      "inEngageResumeTemp", "降多少度再重新接管(°C)",     10, 480,   false],
-    ["CAP_MAX",                 "inCapMax",           "CAP_MAX",                 1,  13700, false],
-    ["PPS_CAP_MAX",             "inPpsCapMax",        "PPS_CAP_MAX",             1,  5000,  false],
-    ["SOC_CV_ONLY",             "inSocCv",            "SOC_CV_ONLY",             1,  85,    false],
-    ["VBAT_CV_ONLY",            "inVbatCv",           "VBAT_CV_ONLY",            1,  4560,  false],
-    ["MAX_REENGAGE",            "inMaxReengage",      "MAX_REENGAGE",            1,  3,     false],
-    ["TIMER_RESET_INTERVAL",    "inTrInterval",       "TIMER_RESET_INTERVAL",    1,  180,   false],
-    ["TIMER_RESET_SOC",         "inTrSoc",            "TIMER_RESET_SOC",         1,  80,    false],
-    ["TIMER_RESET_MAX",         "inTrMax",            "TIMER_RESET_MAX",         1,  8,     false],
-    ["TIMER_RESET_PULSE_MS",    "inTrPulse",          "TIMER_RESET_PULSE_MS",    1,  2000,  false],
-    ["TIMER_RESET_VBAT_MARGIN", "inTrMargin",         "TIMER_RESET_VBAT_MARGIN", 1,  50,    false],
-    ["KP",                      "inKp",               "KP",                      1,  2,     false],
-    ["KI",                      "inKi",               "KI",                      1,  1,     false],
-    ["KD",                      "inKd",               "KD",                      1,  6,     false],
-    ["TERM_CURR",               "inTermCurr",         "TERM_CURR",               1,  1100,  false],
-    ["TERM_SOC",                "inTermSoc",          "TERM_SOC",                1,  100,   false],
-    ["FULL_HOOK_MAX_TEMP",      "inFullHookTemp",     "FULL_HOOK_MAX_TEMP",      10, 500,   false],
-    ["LADDER_MV_MARGIN",        "inLadderMargin",     "LADDER_MV_MARGIN",        1,  15,    false],
-    ["RAMP_COARSE_MA",          "inRampCoarse",       "RAMP_COARSE_MA",          1,  500,   false],
-    ["RAMP_COARSE_BELOW_PCT",   "inRampPct",          "RAMP_COARSE_BELOW_PCT",   1,  85,    false],
-    ["TERM_COUNT",              "inTermCount",        "TERM_COUNT",              1,  3,     false],
-    ["GAUGE_RATE",              "inGaugeRate",        "GAUGE_RATE",              1,  1000,  false],
-    ["VOTABLE_DIV",             "inVotableDiv",       "VOTABLE_DIV",             1,  1,     false],
-    ["SETPOINT",                "inSetpoint",         "SETPOINT",                1,  4560,  true],
-    ["PPS_SETPOINT",            "inPpsSetpoint",      "PPS_SETPOINT",            1,  4550,  true],
-    ["FV_TARGET",               "inFvTarget",         "FV_TARGET",               1,  4560,  true],
-    ["WARN_ZONE",               "inWarnZone",         "WARN_ZONE",               1,  4500,  true],
-    ["STOP_ZONE",               "inStopZone",         "STOP_ZONE",               1,  4530,  true],
-    ["VOLT_MAX",                "inVoltMax",          "VOLT_MAX",                1,  4565,  true],
-    ["HARD_RED",                "inHardRed",          "HARD_RED",                1,  4570,  true],
-    ["FAILSAFE",                "inFailsafe",         "FAILSAFE",                1,  4575,  true],
-    ["FAILSAFE_HOLD_TICKS",     "inFsHold",           "FAILSAFE_HOLD_TICKS",     1,  3,     true],
-    ["FAILSAFE_RECOVER_MV",     "inFsRecover",        "FAILSAFE_RECOVER_MV",     1,  4200,  true]
+    ["THERMAL_TARGET", "inThermalTarget", "温度上限(℃)",        10, 450,   false],
+    ["SETPOINT",       "inSetpoint",      "UFCS电压上限(mV)",    1,  4530,  false],
+    ["PPS_SETPOINT",   "inPpsSetpoint",   "PPS电压上限(mV)",     1,  4550,  false],
+    ["CAP_MAX",        "inCapMax",        "最大充电电流(mA)",    1,  13700, false]
   ];
 
   var NOTE_EVENT_MAP = {
@@ -795,8 +762,8 @@
     var cfgFullOn   = d.CFG_FULL_HOOK_ENABLE === "1";
     setSwitch("ladderSwitch", cfgLadderOn);
     setSwitch("fullHookSwitch", cfgFullOn);
-    $("ladderSwitch").disabled = !hookLoaded;
-    $("fullHookSwitch").disabled = !hookLoaded;
+    if ($("ladderSwitch")) $("ladderSwitch").disabled = !hookLoaded;
+    if ($("fullHookSwitch")) $("fullHookSwitch").disabled = !hookLoaded;
     if ($("ladderResetBtn")) $("ladderResetBtn").disabled = !hookLoaded;
     updateHookNodePill("ladderNodePill", cfgLadderOn, d.LADDER_HOOK === "1", hookLoaded, isHt);
     updateHookNodePill("fullHookNodePill", cfgFullOn, d.FULL_HOOK === "1", hookLoaded, isHt);
