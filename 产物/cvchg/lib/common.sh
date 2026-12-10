@@ -721,6 +721,12 @@ conf_parse_file() {
     if [ "$LADDER_MV_MARGIN" -lt 0 ] || [ "$LADDER_MV_MARGIN" -gt 40 ]; then LADDER_MV_MARGIN=15; fi
     if [ "$FULL_HOOK_MAX_TEMP" -lt 300 ] || [ "$FULL_HOOK_MAX_TEMP" -gt 500 ]; then FULL_HOOK_MAX_TEMP=500; fi
     if [ "$RAMP_COARSE_MA" -lt 0 ] || [ "$RAMP_COARSE_MA" -gt 2000 ]; then RAMP_COARSE_MA=500; fi
+    # —— 高温退回改为“自动兜底”：阈值 = 温度上限 + 5℃，恒启用（界面不再单独设置）——
+    HIGH_TEMP_FALLBACK_ENABLE=1
+    ENGAGE_MAX_TEMP=$((THERMAL_TARGET + 50))
+    [ "$ENGAGE_MAX_TEMP" -gt 500 ] && ENGAGE_MAX_TEMP=500
+    [ "$ENGAGE_MAX_TEMP" -lt 400 ] && ENGAGE_MAX_TEMP=400
+    ENGAGE_RESUME_TEMP=$((ENGAGE_MAX_TEMP - 20))
     if [ "$RAMP_COARSE_BELOW_PCT" -lt 0 ] || [ "$RAMP_COARSE_BELOW_PCT" -gt 100 ]; then RAMP_COARSE_BELOW_PCT=85; fi
 
     # 跨键兜底规则（兼容手改 conf；WebUI 写入侧由 conf_validate_vars 显式报错拦截）
