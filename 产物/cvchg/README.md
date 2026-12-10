@@ -17,13 +17,12 @@
    - **UFCS（`charge_type=15`）**：默认目标 `SETPOINT=4560 mV`、`FV_TARGET=4560 mV`；接入高压门限 `6500 mV`（与 `BUS_DROP < 6000 mV` 保持 500 mV 滞回）。电流上限由 `min(adapter_power, cpa_power)`、11V 单调查表、`ADAPTER_IMAX_VOTER` 与 `CAP_MAX`（默认 `13700`）共同收敛：按充电器实际协商功率自适应，最高可达 `13636 mA`。
    - **PPS（`charge_type=8`）**：默认目标 `PPS_SETPOINT=4550 mV`（相对 `FAILSAFE=4575 mV` 预留 25 mV 裕量），上限 `min(CAP_MAX, PPS_CAP_MAX=5000 mA)`。三方 PPS 阶梯曲线原厂末档为 `4500 mV`，默认开启 `LADDER_HOOK_ENABLE=1` 后由 `cvchg.ko` 将末档 `target_vbat` 抬高到 `eff_setpoint + LADDER_MV_MARGIN`（默认 `+15 mV` → `4565 mV`），避免 4500 mV 提前退出；同时针对三方 PPS `±40 mV` 慢速步进特性启用跟流包络、停升区预刹车与 5s 慢刷自适应降级，彻底消除目标电流虚高过冲。若手动关闭 `LADDER_HOOK_ENABLE=0`，`PPS_SETPOINT` 必须 `<= 4490 mV`（WebUI 关闭开关时会弹窗确认同步降压到 `4480 mV`）。
    - **SVOOC（`14`）/ PD（`6`）/ 未知功率**：主控直接旁路交还原厂，不写入 `VOOC_CURR` / `WIRED_FCC` / `WIRED_ICL`。
-   - **系统旁路充电（ColorOS PLC）自动让渡与可选强制 Buck 0W**：主控实时监测 `/sys/class/oplus_chg/common/plc`（缺节点时回退检查 `WIRED_CHARGING_DISABLE` 的 `PLC_VOTER`）；一旦检测到系统/游戏助手开启旁路供电（`status=3 enable` 或 `4 wait`），立即释放全部强控 votable（避免 `force_active=1` 覆盖内核 `PLC_VOTER`）、关闭 4 个内核钩子并还原壳温注入，完整交还原厂；内置 180s Watchdog（`status=5 timeout -> 3`）续期防抖，关闭旁路后连续确证退出即平滑恢复接管。针对第三方 UFCS/PPS 在 ≤95% 电量下被原厂拉入 CP 策略（`1000–1500 mA`）继续慢充的问题，提供可选开关 `BYPASS_FORCE_BUCK`（默认关闭，跨 C15–C17 同步 `/proc/oplus-votable/PLC_FORCE_BUCK`），开启后仅在系统旁路模式下强制切 5V Buck 实现 0W 真断充（不影响正常快充，旁路输入上限约 10W）。
+   - **系统旁路充电（ColorOS PLC）自动让渡**：主控实时监测 `/sys/class/oplus_chg/common/plc`（缺节点时回退检查 `WIRED_CHARGING_DISABLE` 的 `PLC_VOTER`）；一旦检测到系统/游戏助手开启旁路供电（`status=3 enable` 或 `4 wait`），立即释放全部强控 votable（避免 `force_active=1` 覆盖内核 `PLC_VOTER`）、关闭 4 个内核钩子，完整交还原厂；内置 180s Watchdog（`status=5 timeout -> 3`）续期防抖，关闭旁路后连续确证退出即平滑恢复接管。
    - **三协议开关（`UFCS_ENABLE` / `VOOC_ENABLE` / `PPS_ENABLE`）**：对应控制 `{UFCS,VOOC,PPS}_DISABLE` 节点，切换后需**物理重新拔插充电器**生效；三者禁止同时关闭（前后端均拦截，运行期兜底恢复 `PPS_ENABLE=1`）。
 
 2. **闭环预测温控与 50°C 高温退回原厂**
    - **临界阻尼速度型 PI 温控（外环）**：以 30s 滑动窗口计算温升速率（预测展示仅正向外推），采用匹配 $I^2 R$ 的电流缩放速度型 PI 律 + 稳态死区（`[target-0.4°C, target+0.1°C]` 锁流）+ 极缓升流（`<= 22 mA/s`）+ **Anti-Windup**（5V/重协商/CV/实测欠流时冻结升流），允许小幅超调后平滑回落并稳在 `THERMAL_TARGET`，消除反复升降流波动。
-   - **可选 `shell_back` 壳温注入（默认关闭）**：仅向 `shell_back` 热区写 `emul_temp`（范围 `35.0–45.0°C`，默认 `36.0°C`，满足内核 `|shell_back - batt_temp| <= 14.9°C` 校验），规避高目标温下壳温高出电芯撞破 `50.0°C` WARM 掉 5V；不触碰 `horae` 与电池/CPU 热保护，控充主循环每拍回读自愈，拔线、切 SVOOC、高温退回、FAILSAFE、满充或关闭开关时自动写 `0` 瞬时还原。
-   - **高温退回（`>= ENGAGE_MAX_TEMP`，默认 `500` = 50.0°C）**：清空全部 9 个活动 votable 与 3 个交接防御节点（`VOOC_CURR WIRED_FCC WIRED_ICL`），关闭内核钩子并还原壳温注入，恢复 `mmi_charging_enable=1`，写入 `logs/.ht_hold` 完整交还原厂；期间严禁再写任何 `*_DISABLE=1`。温度回落至 `<= ENGAGE_RESUME_TEMP`（默认 `480` = 48.0°C）后清除标记并恢复协议开关。
+   - **高温退回（`>= ENGAGE_MAX_TEMP`，默认 `500` = 50.0°C）**：清空全部 9 个活动 votable 与 3 个交接防御节点（`VOOC_CURR WIRED_FCC WIRED_ICL`），关闭内核钩子，恢复 `mmi_charging_enable=1`，写入 `logs/.ht_hold` 完整交还原厂；期间严禁再写任何 `*_DISABLE=1`。温度回落至 `<= ENGAGE_RESUME_TEMP`（默认 `480` = 48.0°C）后清除标记并恢复协议开关。
 
 3. **过压红线、`TIMER_RESET`、`BUS_DROP` 与满充复充**
    - **过压锁存**：`FAILSAFE=4575 mV` 触发首拍即快速降流（PPS 按首拍/新鲜帧相对实测电流逐级降 `600 mA`，避免与内核 `now_curr` 差值过大阻塞 `-100 mV` 快降门控；UFCS 直降 `DERATE_FLOOR_MA`），跨有效新采样（或超时保底）累计 `FAILSAFE_HOLD_TICKS=3` 拍（极端过压 `>= min(FAILSAFE+25, 4610) mV`，默认 `4600 mV`，零延迟瞬锁）才锁存 `CHG_DISABLE=1`，直到单芯回落 `< FAILSAFE_RECOVER_MV`（默认 `4200 mV`）或拔线解锁（锁存期遇瞬时 `PROTO_LOST` 亦保持锁存不误解）；解锁后完整释放并等待高压重协商再按标准流程重新接管。**优先级高于高温交还**，即使主控异常退出且仍插电，守护服务也会保留该锁存。
@@ -49,10 +48,10 @@ cvchg/
 ├── customize.sh        # 安装权限设置；覆盖升级保留 cvchg.conf 与 logs/
 ├── service.sh          # 开机自启守护（进程表+锁双防双开、日志轮转、charger_wait -> cvchg.sh）
 ├── post-fs-data.sh     # 启动早期清理残留实例、强控节点、锁与瞬态状态文件
-├── uninstall.sh        # 停服、清钩子、还原壳温、rmmod cvchg、释放全部节点
+├── uninstall.sh        # 停服、清钩子、rmmod cvchg、释放全部节点
 ├── cvchg.conf          # 主配置文件（45 项）
 ├── README.md           # 本文档
-├── lib/common.sh       # 公共库（9+3 votable、.conf.lock、壳温注入、旁路强制 Buck、功率封顶、45 项校验/原子写）
+├── lib/common.sh       # 公共库（9+3 votable、.conf.lock、功率封顶、45 项校验/原子写）
 ├── bin/
 │   ├── charger_wait    # Netlink uevent 零轮询阻塞监听插电
 │   ├── cvchg.ko        # 内核辅助模块（vote + puc_strategy_get_data + warm_hook + pdo_hook kprobe）
@@ -76,9 +75,6 @@ cvchg/
 | 协议开关 | `PPS_ENABLE` | `1` | `0` / `1`（三协议不可全关） |
 | 闭环温控 | `THERMAL_TARGET` | `450` | `300..500`（`0.1°C`，默认 `45.0°C`） |
 | 闭环温控 | `DERATE_FLOOR_MA` | `910` | `300..2000`（mA，温控最低电流天花板） |
-| 壳温注入 | `SHELL_TEMP_INJECT` | `0` | `0` / `1`（默认关闭；仅写 `shell_back/emul_temp`，高温/拔线/退出自动还原） |
-| 壳温注入 | `SHELL_TEMP_INJECT_VAL` | `360` | `350..450`（`0.1°C`，默认 `36.0°C`；满足内核 `\|壳温-电芯温\| <= 14.9°C` 校验） |
-| 旁路增强 | `BYPASS_FORCE_BUCK` | `0` | `0` / `1`（默认关闭；1=同步 `PLC_FORCE_BUCK` 强制旁路走 5V Buck 0W 真断充，不改正常快充） |
 | 高温交还 | `ENGAGE_MAX_TEMP` | `500` | `350..500`（`0.1°C`，达到即交还原厂） |
 | 高温交还 | `ENGAGE_RESUME_TEMP` | `480` | `300..< ENGAGE_MAX_TEMP`（滞回恢复门限） |
 | 电流上限 | `CAP_MAX` | `13700` | `500..13700`（mA，全局电流上限） |
