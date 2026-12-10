@@ -1,7 +1,7 @@
 # cvchg @ realme GT7 — 静态校验 / 打包报告
 
 - 生成时间：2026-12-06 20:01:08 +08:00
-- 工作区：`D:\ds\https github.com aap\gt7-port`
+- 工作区：`D:\ni\aap\gt7-port`
 - 校验机器：Windows 宿主；bash=`D:\Git\bin\bash.exe`，node=`D:\New Folder\node.exe`，adb=`D:\re\android\Sdk\platform-tools\adb.exe`
 - 结论：**全部通过**（`.sh` 语法 / MD5 一致性 / `app.js` node 校验 / 模块 zip 结构 / deploy 全链路管道）。唯一待办：本仓暂无最终 `cvchg.ko`，编译产出后按 Runbook Step 2/3 打包刷入。
 
