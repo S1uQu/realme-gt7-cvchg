@@ -1200,6 +1200,7 @@ body.modal-open {
 }
 .csv-kpi-grid .kv-cell {
   padding: 9px 11px;
+  text-align: center;
 }
 .csv-kpi-grid .kv-cell:nth-child(3) {
   grid-column: 1 / -1;

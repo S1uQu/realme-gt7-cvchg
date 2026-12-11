@@ -1782,7 +1782,6 @@
     var eClock = fmtClock(kv.END_TS, false);
     $("csvModalKicker").textContent = "会话分析 · " + proto;
     $("csvModalTitle").textContent = (sClock !== "—" ? (sClock + " ~ " + eClock) : detail.file);
-    $("csvModalSub").textContent = valOr(kv.ROWS, detail.points.length) + " 采样点 · 时长 " + fmtDuration(num(kv.DURATION_S, 0)) + " · " + csvFileLabel(detail.file);
     state.csvScrubIdx = null;
     syncSeriesChipsUi();
     renderCsvDetailKpis(kv, detail.points);
