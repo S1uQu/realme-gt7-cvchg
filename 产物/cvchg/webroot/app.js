@@ -125,7 +125,7 @@
     csvLoading: false,
     csvPoints: [],
     csvDetail: null,
-    csvSeries: { power: true, current: true, temp: true, soc: false, vbat: false },
+    csvSeries: { power: true, current: false, temp: true, soc: true, vbat: false },
     csvScrubIdx: null,
     busy: false
   };
