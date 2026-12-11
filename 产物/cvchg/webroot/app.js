@@ -1267,7 +1267,12 @@
   function renderCsvSelectFromLines(lines) {
     var csvLines = [];
     for (var i = 0; i < lines.length; i++) {
-      if (lines[i].indexOf("CSV=") === 0) csvLines.push(lines[i]);
+      if (lines[i].indexOf("CSV=") !== 0) continue;
+      // 过滤“只有 1 行”的碎会话（如插一下 USB 就拔），列表不显示；文件仍保留在磁盘
+      var _p = lines[i].slice(4).split("|");
+      var _rows = parseInt(_p[1], 10); if (!isFinite(_rows)) _rows = 0;
+      if (_rows <= 1) continue;
+      csvLines.push(lines[i]);
     }
     var key = csvLines.join("\n");
     var sel = $("csvSelect");
