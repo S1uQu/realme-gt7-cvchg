@@ -1,9 +1,8 @@
-# 恒压充电控制模块 `cvchg` — realme GT7 移植版（KernelSU / Magisk）
+# 恒压充电控制模块 `cvchg` — realme GT7（KernelSU / Magisk）
 
-> **GT7 移植说明**：本模块由 aapplle/op13-cvchg 移植到 realme GT7（天玑9400+ / 7200mAh 单电芯 / 100W）。
 > 电芯为单芯(1S)，功率→电流由 `lib/device.sh` 按拓扑自动缩放；电压阈值以本机
-> `constant_charge_voltage_max` 为准。**首次部署必须先跑 `tools/gt7-recon` 与 `tools/gt7-preflight`
-> 验证钩子与节点**，详见仓库根 `PORTING-GUIDE.md`。下面正文的能力/参数说明沿用原版，数值按实机微调。
+> `constant_charge_voltage_max` 为准。**首次部署建议先跑 `tools/gt7-recon` 与 `tools/gt7-preflight`
+> 验证钩子与节点**，数值按实机微调。
 
 - **当前版本**：`2026.12.10`（`versionCode=20261210`）
 - **适用环境**：realme GT7（基础版 / 天玑9400+ / KernelSU & Magisk）
@@ -127,7 +126,7 @@ cvchg/
 
 ## 近期版本演进
 
-> 以下为上游 op13-cvchg 的版本演进（沿用 `1.24.x` 编号，属历史记录）；本 GT7 移植版自 `2026.12.10` 起改用日期制版本号，GT7 侧的更新见根 `README.md` 的更新日志与 GitHub Release。
+> 版本号自 `2026.12.10` 起改用日期制；以下 `1.24.x` 为更早的历史版本记录。
 
 - **`v1.24.5`（`versionCode=90`）**：① 修复 `clear_all_forces()` 与 `set_disable_node()` 盲写 `0 > force_active` 触发内核 `votable_force_active_write` 40+ 次冗余回调风暴的缺陷（改为先读后写脏检查幂等，干净节点零写入、零回调）；② `cvchg.sh` 启动期预检 `plc_bypass_active`，插电时已开启旁路直接进入 `plc_hold=1` 不再闪烁 `WARM_HOOK`/`SHELL_INJECT`；③ 新增可选配置 `BYPASS_FORCE_BUCK`（默认 `0`）及 WebUI「系统旁路供电增强」开关卡片，跨 C15–C17 提前同步 `/proc/oplus-votable/PLC_FORCE_BUCK`（仅在系统旁路入口 `oplus_plc_protocol_enable` 读取、不影响正常快充），解决第三方 UFCS/PPS 在 ≤95% 电量下被原厂拉入 CP 策略继续慢充不归零的问题。
 - **`v1.24.4`（`versionCode=89`）**：修复 UFCS / PPS 接管期强锁 `UFCS_CURR` / `PPS_CURR`（`force_active=1`）覆盖内核 `PLC_VOTER` 导致 ColorOS 系统自带/游戏助手旁路充电失效的问题——① `lib/common.sh` 新增零 fork `/sys/class/oplus_chg/common/plc` 读取与 `WIRED_CHARGING_DISABLE/PLC_VOTER` 回退检测，并优化 `mmi_restore()` 仅在非 `1` 时写入以减少冗余内核 `MmiChgInfo` 上报；② `cvchg.sh` 在 `FAILSAFE` / 高温保护之后、钩子同步与 `ENGAGE` / `TIMER_RESET` / `BUS_DROP` 之前新增 `plc_hold` 旁路让渡状态机（检测到 `status=3/4` 立即释放全部强控节点/钩子/壳温注入交还原厂，兼容 180s Watchdog `status=5 -> 3` 续期防抖，退出旁路后平滑恢复接管）；③ WebUI（`webui.sh` / `app.js`）补齐 `bypass` 状态徽标、钩子让渡提示与横幅通知。

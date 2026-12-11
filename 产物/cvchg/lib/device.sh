@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # =============================================================================
-# device.sh — cvchg GT7 移植版「设备档案层」
+# device.sh — cvchg GT7「设备档案层」
 #
 #   由 lib/common.sh 顶部 source（先于 VOT/BATTDIR 等默认值）。
 #   职责：识别机型/平台 → 设置电芯拓扑与 oplus 节点路径 → 提供标准 power_supply 回退读源。

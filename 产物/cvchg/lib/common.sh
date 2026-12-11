@@ -3,7 +3,7 @@
 # 用法: caller 先设置 MODDIR，再执行 `. "$MODDIR/lib/common.sh"`
 
 : "${MODDIR:=/data/adb/modules/cvchg}"
-# GT7 移植：先载入设备档案层（识别机型/电芯拓扑/oplus 节点路径/回退读源），仅设置变量。
+# GT7：先载入设备档案层（识别机型/电芯拓扑/oplus 节点路径/回退读源），仅设置变量。
 if [ -f "$MODDIR/lib/device.sh" ]; then
     . "$MODDIR/lib/device.sh"
 fi
@@ -436,7 +436,7 @@ cap_from_power() {
         150) _cap=13636 ;;
         *) _cap=$(( mw / 11 )) ;;
     esac
-    # GT7 移植：上表按 2S（整包≈9V，VBUS≈11V）标定。单电芯(1S)整包≈4.5V，同样 VBUS 功率
+    # GT7：上表按 2S（整包≈9V，VBUS≈11V）标定。单电芯(1S)整包≈4.5V，同样 VBUS 功率
     # 下电芯电流约为 2S 的两倍，按拓扑缩放，避免 1S 机型被严重欠流。SERIES=2 时不变。
     _ser=${CVCHG_SERIES_CELLS:-2}
     case "$_ser" in 1|2) ;; *) _ser=2 ;; esac
@@ -446,7 +446,7 @@ cap_from_power() {
 # Parse battery_log_head + battery_log_content into global $_blog (18 pipe-separated fields)
 read_battery_log() {
     _blog=""
-    # GT7 移植：oplus battery_log 缺失时回退标准 power_supply 读源（见 lib/device.sh）
+    # GT7：oplus battery_log 缺失时回退标准 power_supply 读源（见 lib/device.sh）
     if [ ! -f "$HEADFILE" ] || [ ! -f "$CONTENTFILE" ]; then
         if command -v cvchg_read_blog_ps >/dev/null 2>&1; then
             _blog=$(cvchg_read_blog_ps 2>/dev/null)
