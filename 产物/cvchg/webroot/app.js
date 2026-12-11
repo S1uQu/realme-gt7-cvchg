@@ -1341,7 +1341,7 @@
         filtered.push(l);
       }
     }
-    $("logPre").textContent = filtered.length ? filtered.join("\n") : "(当前过滤条件下无日志)";
+    var _lp = $("logPre"); if (_lp) _lp.textContent = filtered.length ? filtered.join("\n") : "(当前过滤条件下无日志)";
   }
 
   function pad2(n) {
@@ -2678,10 +2678,6 @@
       if (await loadNodes()) toast("节点已刷新");
     });
 
-    onEl("reloadLogBtn", "click", async function () {
-      if (await loadLogs()) toast("日志已刷新");
-    });
-
     onEl("exportLogBtn", "click", async function () {
       if (state.busy) return;
       setBusy(true);
@@ -2707,16 +2703,6 @@
         });
       });
     });
-
-    var fBtns = $("logFilters").querySelectorAll(".chip-btn");
-    for (var fi = 0; fi < fBtns.length; fi++) {
-      fBtns[fi].addEventListener("click", function () {
-        for (var x = 0; x < fBtns.length; x++) fBtns[x].classList.remove("active");
-        this.classList.add("active");
-        state.logFilter = this.getAttribute("data-filter");
-        renderLogs();
-      });
-    }
 
     // 确认弹窗事件（仅由 confirm 处理器调用一次 closeModal）
     onEl("modalCancel", "click", closeModal);

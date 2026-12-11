@@ -176,19 +176,13 @@
         <div class="card-head">
           <div>
             <h2>运行日志</h2>
+            <p>供开发者排查使用，可导出后发送给开发者</p>
           </div>
           <div class="head-btns">
             <button class="text-btn danger" id="clearLogBtn" type="button">清除</button>
             <button class="text-btn" id="exportLogBtn" type="button">导出</button>
-            <button class="text-btn" id="reloadLogBtn" type="button">刷新</button>
           </div>
         </div>
-        <div class="log-filters" id="logFilters">
-          <button type="button" class="chip-btn active" data-filter="all">全部</button>
-          <button type="button" class="chip-btn" data-filter="events">关键事件</button>
-          <button type="button" class="chip-btn" data-filter="warn">告警/保护</button>
-        </div>
-        <pre class="log-pre" id="logPre">加载中…</pre>
       </section>
     </main>
 
