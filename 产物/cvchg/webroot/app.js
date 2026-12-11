@@ -677,15 +677,6 @@
     $("targetVal").textContent = d.LAST_TARGET_MA || "0";
     $("targetUnit").textContent = "mA · TR " + trText;
 
-    // 智能温控（闭环）状态
-    $("curveCeilBadge").textContent = hasDynCeil ? ("当前温限 " + effCeil + " mA") : "当前温限 —";
-    if ($("thermalTemp")) $("thermalTemp").textContent = bt;
-    if ($("thermalTargetVal")) $("thermalTargetVal").textContent = (num(d.CFG_THERMAL_TARGET, 450) / 10).toFixed(1);
-    if ($("thermalCeil")) $("thermalCeil").textContent = effCeil;
-    var thermalActive = hasDynCeil || d.CTL_PHASE === "engaged" || d.CTL_PHASE === "cv_only" || d.CTL_PHASE === "hard_red" || d.CTL_PHASE === "emerg";
-    var hasThermalPred = d.THERMAL_PRED !== undefined && d.THERMAL_PRED !== "" && isFinite(Number(d.THERMAL_PRED)) && (thermalActive || num(d.THERMAL_PRED, 0) !== 0);
-    if ($("thermalPred")) $("thermalPred").textContent = hasThermalPred ? (num(d.THERMAL_PRED, 0) / 10).toFixed(1) : "—";
-
     // Tab 2 协议与实验策略开关（即时生效）
     var ufcsOn = d.CFG_UFCS_ENABLE === "1";
     var voocOn = d.CFG_VOOC_ENABLE === "1";
