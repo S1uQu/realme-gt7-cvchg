@@ -1769,6 +1769,16 @@
     R.vals.target.textContent = pt.target;
   }
 
+  function reorderSeriesChipsActiveFirst() {
+    var bar = $("csvSeriesBar"); if (!bar) return;
+    var btns = Array.prototype.slice.call(bar.querySelectorAll(".series-chip"));
+    btns.sort(function (a, b) {
+      var ka = a.getAttribute("data-series"), kb = b.getAttribute("data-series");
+      return (state.csvSeries[ka] ? 0 : 1) - (state.csvSeries[kb] ? 0 : 1);
+    });
+    for (var i = 0; i < btns.length; i++) bar.appendChild(btns[i]);
+  }
+
   function openCsvModal() {
     var detail = state.csvDetail;
     if (!detail) {
@@ -1782,6 +1792,7 @@
     $("csvModalKicker").textContent = "会话分析 · " + proto;
     $("csvModalTitle").textContent = (sClock !== "—" ? (sClock + " ~ " + eClock) : detail.file);
     state.csvScrubIdx = null;
+    reorderSeriesChipsActiveFirst();
     syncSeriesChipsUi();
     renderCsvDetailKpis(kv, detail.points);
     try { renderCsvDetailChart(); } catch (e) { csvDetailPlot = null; }
@@ -1949,14 +1960,13 @@
       return;
     }
     var W = 340, H = 150, padL = 8, padR = 8, padT = 10, padB = 14;
-    var pwrs = [], vbats = [], temps = [];
+    var pwrs = [], socs = [], temps = [];
     for (var i = 0; i < points.length; i++) {
       pwrs.push(points[i].power);
-      vbats.push(points[i].vbat / 1000);
+      socs.push(points[i].soc);
       temps.push(points[i].temp);
     }
     var maxP = Math.max(10, Math.max.apply(null, pwrs) * 1.1);
-    var minV = 3.2, maxV = 4.65;
     var minT = 20, maxT = 60;
 
     function mkLine(arr, lo, hi, color) {
@@ -1973,7 +1983,7 @@
 
     svg.innerHTML =
       '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="var(--mx-divider)" stroke-width="1"/>' +
-      mkLine(vbats, minV, maxV, "var(--mx-green)") +
+      mkLine(socs, 0, 100, "var(--mx-soc)") +
       mkLine(temps, minT, maxT, "var(--mx-amber)") +
       mkLine(pwrs, 0, maxP, "var(--mx-primary)");
   }
@@ -2600,35 +2610,6 @@
     onEl("csvModalBackdrop", "click", function (e) {
       if (e.target === $("csvModalBackdrop")) closeCsvModal();
     });
-
-    // 详情弹窗：从头部下拉手势关闭（在无法拦截硬件返回的宿主里提供等效操作）
-    (function () {
-      var bd = $("csvModalBackdrop");
-      var sheet = bd && bd.querySelector(".csv-modal-sheet");
-      var handle = bd && bd.querySelector(".csv-modal-head");
-      if (!sheet || !handle) return;
-      var sy = 0, dy = 0, drag = false;
-      handle.addEventListener("touchstart", function (e) {
-        if (e.touches.length !== 1) return;
-        sy = e.touches[0].clientY; dy = 0; drag = true; sheet.style.transition = "none";
-      }, { passive: true });
-      handle.addEventListener("touchmove", function (e) {
-        if (!drag) return;
-        dy = e.touches[0].clientY - sy; if (dy < 0) dy = 0;
-        sheet.style.transform = "translateY(" + (dy * 0.6) + "px)";
-      }, { passive: true });
-      handle.addEventListener("touchend", function () {
-        if (!drag) return; drag = false;
-        sheet.style.transition = "transform 0.18s ease";
-        if (dy > 90) {
-          sheet.style.transform = "translateY(110%)";
-          setTimeout(function () { closeCsvModal(); sheet.style.transform = ""; sheet.style.transition = ""; }, 150);
-        } else {
-          sheet.style.transform = "";
-          setTimeout(function () { sheet.style.transition = ""; }, 180);
-        }
-      }, { passive: true });
-    })();
 
     var seriesBtns = $("csvSeriesBar").querySelectorAll(".series-chip");
     for (var sbi = 0; sbi < seriesBtns.length; sbi++) {
