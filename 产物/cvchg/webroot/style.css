@@ -1065,7 +1065,7 @@ body.modal-open {
   align-items: flex-start;
   justify-content: center;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
   position: relative;
 }
 .csv-modal-head-text {
@@ -1113,14 +1113,16 @@ body.modal-open {
 .csv-series-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
+  gap: 8px;
+  margin-bottom: 14px;
 }
 .series-chip {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  flex: 1 1 92px;
   gap: 6px;
-  padding: 6px 10px;
+  padding: 7px 10px;
   font-size: 11.5px;
   border: 1px solid transparent;
   transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
@@ -1143,8 +1145,8 @@ body.modal-open {
   contain: layout style paint;
   background: var(--mx-surface-2);
   border-radius: var(--radius-inner, 13px);
-  padding: 8px 4px 6px;
-  margin-bottom: 9px;
+  padding: 10px 6px 8px;
+  margin-bottom: 14px;
 }
 .csv-detail-chart-wrap svg {
   width: 100%;
@@ -1160,8 +1162,8 @@ body.modal-open {
   background: var(--mx-surface-2);
   border: 0;
   border-radius: 13px;
-  padding: 9px 12px;
-  margin-bottom: 10px;
+  padding: 11px 12px;
+  margin-bottom: 14px;
   font-size: 12px;
   line-height: 1.45;
   color: var(--mx-text-sec);
@@ -1205,10 +1207,11 @@ body.modal-open {
   font-weight: 600;
 }
 .csv-kpi-grid {
-  margin-bottom: 10px;
+  gap: 10px;
+  margin-bottom: 6px;
 }
 .csv-kpi-grid .kv-cell {
-  padding: 9px 11px;
+  padding: 11px 12px;
   text-align: center;
 }
 .csv-kpi-grid .kv-cell:nth-child(3) {
