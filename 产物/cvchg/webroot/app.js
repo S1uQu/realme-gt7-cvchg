@@ -1103,6 +1103,15 @@
     if ($("deleteAllCsvBtn")) $("deleteAllCsvBtn").disabled = !hasCsv;
   }
 
+  // 会话文件名 cvchg-run-<epoch>.csv → 可读日期时间（仅显示用，内部仍用文件名）
+  function csvFileLabel(name) {
+    var m = /^cvchg-run-([0-9]+)\.csv(\.gz)?$/.exec(String(name || ""));
+    if (!m) return name || "—";
+    var d = new Date(Number(m[1]) * 1000);
+    if (isNaN(d.getTime())) return name;
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+
   function renderCsvSelectFromLinesRaw(csvLines, key) {
     var sel = $("csvSelect");
     var prevVal = sel.value;
@@ -1117,7 +1126,7 @@
       var parts = csvLines[j].slice(4).split("|");
       var opt = document.createElement("option");
       opt.value = parts[0];
-      opt.textContent = parts[0] + " (" + (parts[1] || 0) + " 行)";
+      opt.textContent = csvFileLabel(parts[0]) + " (" + (parts[1] || 0) + " 行)";
       sel.appendChild(opt);
     }
     if (csvLines.length > 0) {
@@ -1158,7 +1167,7 @@
           '<path d="M5.061 13.464 L10.725 18.943 L20.429 7.429" fill="none" stroke="currentColor" ' +
           'stroke-width="3.25" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span>' +
           '<span class="mx-opt__text"><span class="mx-opt__title"></span><span class="mx-opt__summary"></span></span>';
-        btn.querySelector(".mx-opt__title").textContent = nm;
+        btn.querySelector(".mx-opt__title").textContent = csvFileLabel(nm);
         btn.querySelector(".mx-opt__summary").textContent = rows + " 行";
         btn.addEventListener("click", function () {
           var v = this.getAttribute("data-v");
@@ -1172,7 +1181,7 @@
         delBtn.type = "button";
         delBtn.className = "mx-opt__del";
         delBtn.setAttribute("data-del", nm);
-        delBtn.setAttribute("aria-label", "删除 " + nm);
+        delBtn.setAttribute("aria-label", "删除 " + csvFileLabel(nm));
         delBtn.setAttribute("title", "删除此记录");
         delBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
           '<polyline points="3 6 5 6 21 6"></polyline>' +
@@ -1190,7 +1199,7 @@
       }
     }
     var lbl = $("csvSelectValue");
-    if (lbl) lbl.textContent = current || "—";
+    if (lbl) lbl.textContent = current ? csvFileLabel(current) : "—";
     var sm = $("csvSelectSummary");
     if (sm) {
       var cur = null;
@@ -1209,7 +1218,7 @@
     for (var i = 0; i < opts.length; i++) {
       opts[i].setAttribute("aria-selected", opts[i].getAttribute("data-v") === cur ? "true" : "false");
     }
-    if ($("csvSelectValue")) $("csvSelectValue").textContent = cur || "—";
+    if ($("csvSelectValue")) $("csvSelectValue").textContent = cur ? csvFileLabel(cur) : "—";
   }
 
   function openCsvSheet() {
@@ -1772,7 +1781,7 @@
     var eClock = fmtClock(kv.END_TS, false);
     $("csvModalKicker").textContent = "会话分析 · " + proto;
     $("csvModalTitle").textContent = (sClock !== "—" ? (sClock + " ~ " + eClock) : detail.file);
-    $("csvModalSub").textContent = valOr(kv.ROWS, detail.points.length) + " 采样点 · 时长 " + fmtDuration(num(kv.DURATION_S, 0)) + " · " + detail.file;
+    $("csvModalSub").textContent = valOr(kv.ROWS, detail.points.length) + " 采样点 · 时长 " + fmtDuration(num(kv.DURATION_S, 0)) + " · " + csvFileLabel(detail.file);
     state.csvScrubIdx = null;
     syncSeriesChipsUi();
     renderCsvDetailKpis(kv, detail.points);
