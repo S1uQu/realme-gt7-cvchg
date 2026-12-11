@@ -348,11 +348,27 @@
     if (!inside && e.cancelable) e.preventDefault();
   }, { passive: false });
 
+  // ---- 返回键处理：优先关闭弹窗 / 回总览，根目录再按一次才退出 ----
+  function ensureBackSentinel() {
+    try { if (!history.state || history.state.__cvchg !== 1) history.pushState({ __cvchg: 1 }, ""); } catch (e) {}
+  }
+  try { history.pushState({ __cvchg: 1 }, ""); } catch (e) {}
+  window.addEventListener("popstate", function () {
+    var mb = $("modalBackdrop"), cm = $("csvModalBackdrop"), cs = $("csvSheet");
+    if (mb && !mb.hidden) { closeModal(); ensureBackSentinel(); return; }
+    if (cm && !cm.hidden) { closeCsvModal(); ensureBackSentinel(); return; }
+    if (cs && !cs.hidden) { closeCsvSheet(); ensureBackSentinel(); return; }
+    if (state.tab && state.tab !== "overview") { switchTab("overview"); ensureBackSentinel(); return; }
+    // 已在总览根：本次返回不退出，再按一次才退出
+    toast("再按一次返回退出");
+  });
+
   function openModal(title, body, onConfirm) {
     $("modalTitle").textContent = title;
     $("modalBody").textContent = body;
     modalCallback = onConfirm || null;
     $("modalBackdrop").hidden = false;
+    ensureBackSentinel();
     syncScrollLock();
   }
 
@@ -1230,6 +1246,7 @@
     sheet.classList.remove("is-in", "is-out");
     markCsvSelected();
     layer.hidden = false;
+    ensureBackSentinel();
     $("csvSelectTrigger").setAttribute("aria-expanded", "true");
     syncScrollLock();
     var started = false;
@@ -1786,6 +1803,7 @@
     renderCsvDetailKpis(kv, detail.points);
     try { renderCsvDetailChart(); } catch (e) { csvDetailPlot = null; }
     $("csvModalBackdrop").hidden = false;
+    ensureBackSentinel();
     syncScrollLock();
   }
 
@@ -2028,6 +2046,7 @@
       navs[j].classList.toggle("active", navs[j].getAttribute("data-tab") === tab);
     }
     state.tab = tab;
+    if (tab !== "overview") ensureBackSentinel();
     clearSlideWait();
     if (tab === "overview") {
       if (state.csvLoaded) {
