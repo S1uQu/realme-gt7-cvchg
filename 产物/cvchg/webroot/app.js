@@ -348,27 +348,11 @@
     if (!inside && e.cancelable) e.preventDefault();
   }, { passive: false });
 
-  // ---- 返回键处理：优先关闭弹窗 / 回总览，根目录再按一次才退出 ----
-  function ensureBackSentinel() {
-    try { if (!history.state || history.state.__cvchg !== 1) history.pushState({ __cvchg: 1 }, ""); } catch (e) {}
-  }
-  try { history.pushState({ __cvchg: 1 }, ""); } catch (e) {}
-  window.addEventListener("popstate", function () {
-    var mb = $("modalBackdrop"), cm = $("csvModalBackdrop"), cs = $("csvSheet");
-    if (mb && !mb.hidden) { closeModal(); ensureBackSentinel(); return; }
-    if (cm && !cm.hidden) { closeCsvModal(); ensureBackSentinel(); return; }
-    if (cs && !cs.hidden) { closeCsvSheet(); ensureBackSentinel(); return; }
-    if (state.tab && state.tab !== "overview") { switchTab("overview"); ensureBackSentinel(); return; }
-    // 已在总览根：本次返回不退出，再按一次才退出
-    toast("再按一次返回退出");
-  });
-
   function openModal(title, body, onConfirm) {
     $("modalTitle").textContent = title;
     $("modalBody").textContent = body;
     modalCallback = onConfirm || null;
     $("modalBackdrop").hidden = false;
-    ensureBackSentinel();
     syncScrollLock();
   }
 
@@ -1246,7 +1230,6 @@
     sheet.classList.remove("is-in", "is-out");
     markCsvSelected();
     layer.hidden = false;
-    ensureBackSentinel();
     $("csvSelectTrigger").setAttribute("aria-expanded", "true");
     syncScrollLock();
     var started = false;
@@ -1803,7 +1786,6 @@
     renderCsvDetailKpis(kv, detail.points);
     try { renderCsvDetailChart(); } catch (e) { csvDetailPlot = null; }
     $("csvModalBackdrop").hidden = false;
-    ensureBackSentinel();
     syncScrollLock();
   }
 
@@ -2046,7 +2028,6 @@
       navs[j].classList.toggle("active", navs[j].getAttribute("data-tab") === tab);
     }
     state.tab = tab;
-    if (tab !== "overview") ensureBackSentinel();
     clearSlideWait();
     if (tab === "overview") {
       if (state.csvLoaded) {
@@ -2619,6 +2600,35 @@
     onEl("csvModalBackdrop", "click", function (e) {
       if (e.target === $("csvModalBackdrop")) closeCsvModal();
     });
+
+    // 详情弹窗：从头部下拉手势关闭（在无法拦截硬件返回的宿主里提供等效操作）
+    (function () {
+      var bd = $("csvModalBackdrop");
+      var sheet = bd && bd.querySelector(".csv-modal-sheet");
+      var handle = bd && bd.querySelector(".csv-modal-head");
+      if (!sheet || !handle) return;
+      var sy = 0, dy = 0, drag = false;
+      handle.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) return;
+        sy = e.touches[0].clientY; dy = 0; drag = true; sheet.style.transition = "none";
+      }, { passive: true });
+      handle.addEventListener("touchmove", function (e) {
+        if (!drag) return;
+        dy = e.touches[0].clientY - sy; if (dy < 0) dy = 0;
+        sheet.style.transform = "translateY(" + (dy * 0.6) + "px)";
+      }, { passive: true });
+      handle.addEventListener("touchend", function () {
+        if (!drag) return; drag = false;
+        sheet.style.transition = "transform 0.18s ease";
+        if (dy > 90) {
+          sheet.style.transform = "translateY(110%)";
+          setTimeout(function () { closeCsvModal(); sheet.style.transform = ""; sheet.style.transition = ""; }, 150);
+        } else {
+          sheet.style.transform = "";
+          setTimeout(function () { sheet.style.transition = ""; }, 180);
+        }
+      }, { passive: true });
+    })();
 
     var seriesBtns = $("csvSeriesBar").querySelectorAll(".series-chip");
     for (var sbi = 0; sbi < seriesBtns.length; sbi++) {

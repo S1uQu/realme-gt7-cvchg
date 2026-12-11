@@ -1083,9 +1083,6 @@ body.modal-open {
   top: 0;
   right: 0;
 }
-.csv-modal-head-actions .close-pill span {
-  display: none;
-}
 .csv-modal-kicker {
   display: inline-block;
   font-size: 11px;
