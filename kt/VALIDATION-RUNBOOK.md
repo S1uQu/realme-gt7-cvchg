@@ -8,8 +8,8 @@
 > - bash = `D:\Git\bin\bash.exe`
 > - node = `D:\New Folder\node.exe`
 >
-> **重要**：本仓库当前**还没有最终 cvchg.ko**（`产物\cvchg\bin\cvchg.ko` 不存在）。下面 Step 2/3 需在
-> 编译产出 .ko 后再执行；Step 1 的脚本与流程已就绪，可先跑通。
+> **现状**：`产物\cvchg\bin\cvchg.ko` 已存在（299,984 字节，md5 `f3e445870b706331177dfc584793ed31`），
+> 且已在真机 RMX6688 上 insmod 成功、kprobe 全部命中——Step 1/2/3 均可直接执行。
 
 ---
 
@@ -127,7 +127,7 @@ $z=[System.IO.Compression.ZipFile]::OpenRead("产物\cvchg-gt7.zip"); $z.Entries
    ```powershell
    & "D:\re\android\Sdk\platform-tools\adb.exe" -s DEVICE_SERIAL shell su -c "grep '^cvchg ' /proc/modules; ls /sys/module/cvchg/parameters/"
    ```
-   应看到 `/proc/modules` 中 `cvchg`，以及 7 个参数节点（puc_stat / warm_stat / pdo_stat / full_hook / ladder_hook / warm_hook / pdo_hook）。
+   应看到 `/proc/modules` 中 `cvchg`，以及 **16 个参数节点**（详见 §6 附录；控制类 `full_hook`/`ladder_hook`/`warm_hook`/`pdo_hook`/`ladder_vbat`，统计类 `puc_stat`/`warm_stat`/`pdo_stat`/`full_stat`/`ladder_dup_delta`，调试/维护类 `full_debug`/`warm_debug`/`pdo_debug`/`ladder_probe`/`ladder_force`/`ladder_reset`；`ufcs_probe` 仅调试构建存在）。
 
 ---
 
@@ -183,11 +183,16 @@ $adb="D:\re\android\Sdk\platform-tools\adb.exe"
 | 节点 | 权限 | 默认 | 含义 |
 |---|---|---|---|
 | `full_hook` | rw | 0 | 抑制 PPS/UFCS 满充退出（推迟到 4560mV）；仅 ENGAGE 期由 cvchg.sh 置 1 |
-| `ladder_hook` | rw | 0 | 允许改写阶梯表末档 target_vbat；写 0 恢复原值 |
+| `ladder_hook` | rw | 0 | 允许改写阶梯表末档 `target_vbat`；写 0 恢复原值 |
 | `warm_hook` | rw | 0 | WARM 门槛 44.0℃→50.0℃ 改写；写 0 还原 440 |
 | `pdo_hook` | rw | 0 | UFCS ADSP `ufcs_power_ready` 超时死锁自愈 |
-| `puc_stat` | ro | — | ladder 统计（calls patched **kprobe_ok** …） |
-| `warm_stat` | ro | — | warm 统计（u_ok … p_ok …） |
-| `pdo_stat` | ro | — | pdo 统计（ok err_off …） |
+| `ladder_vbat` | rw | 4570 | 阶梯末档目标电压 mV（4400..4600；原厂 UFCS 末档值） |
+| `puc_stat` | ro | — | ladder 统计（calls patched **kprobe_ok** poisoned ladder_src desc_off skipped skip_reason） |
+| `warm_stat` | ro | — | warm 统计（u_ok u_cap u_act u_orig p_ok p_cap p_act p_orig calls patched skipped） |
+| `pdo_stat` | ro | — | pdo 统计（ok err_off ready_rn ready_imm online_off has_exit hits recovered skipped） |
+| `full_stat` | ro | — | 满充票拦截统计（vote_seen blocked **kprobe_ok**） |
+| `ladder_dup_delta` | ro | 0 | puc 结构 dup 偏移（0 = 自动锚点，诊断用） |
+
+> **调试 / 维护节点**（一般无需动）：`full_debug` / `warm_debug` / `pdo_debug`（rw，1 = verbose kmsg）、`ladder_probe`（rw，1 = 打印末档行）、`ladder_force`（rw，1 = 忽略 poison 强改，调试）、`ladder_reset`（只写 `--w`，写 1 清 poison 标志）。`ufcs_probe` 仅在调试构建（`-DCVCHG_ENABLE_UFCS_PROBE`）下注册。
 
 > 零轮询设计：钩子空闲/异常退出/卸载均置 0，交还原厂；preflight 亦不写任何充电节点，只 `insmod`→读→`rmmod`。
