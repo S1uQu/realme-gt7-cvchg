@@ -1099,7 +1099,6 @@
 
   function updateCsvActionButtons(hasCsv) {
     if ($("exportCsvBtn")) $("exportCsvBtn").disabled = !hasCsv;
-    if ($("deleteCsvBtn")) $("deleteCsvBtn").disabled = !hasCsv;
     if ($("deleteAllCsvBtn")) $("deleteAllCsvBtn").disabled = !hasCsv;
   }
 
@@ -2597,13 +2596,6 @@
       }
     });
     onEl("csvModalClose", "click", closeCsvModal);
-    onEl("csvModalDelete", "click", function () {
-      var fn = state.csvDetail ? state.csvDetail.file : $("csvSelect").value;
-      requestDeleteCsv(fn);
-    });
-    onEl("deleteCsvBtn", "click", function () {
-      requestDeleteCsv($("csvSelect").value);
-    });
     onEl("deleteAllCsvBtn", "click", requestDeleteAllCsv);
     onEl("csvModalBackdrop", "click", function (e) {
       if (e.target === $("csvModalBackdrop")) closeCsvModal();
