@@ -313,9 +313,11 @@ fetch() {
     IFS='|' read -r g_vbat_mv _ibat_raw g_soc _b_bsoc g_temp _b_stemp g_online g_chgtype g_vbus_mv _b_ibus _b_fv _b_fcc _b_icl _b_mmi _b_rm _b_fcc2 _b_soh _b_aid <<EOF
 $_blog
 EOF
-    # GT7: 电池温度改用系统官方 power_supply（与系统/驱动一致），避免 battery_log 偏高值导致温控过早降流
-    if read_val "/sys/class/power_supply/battery/temp"; then
-        if is_int "$_rv" && [ "$_rv" -ge 100 ] && [ "$_rv" -le 700 ]; then g_temp=$_rv; fi
+    # GT7: 温度统一取 battery_log 电芯温度(与面板"电池/壳温"同源)；异常时才回退 power_supply
+    if ! is_int "$g_temp" || [ "$g_temp" -lt 100 ] || [ "$g_temp" -gt 800 ]; then
+        if read_val "/sys/class/power_supply/battery/temp"; then
+            if is_int "$_rv" && [ "$_rv" -ge 100 ] && [ "$_rv" -le 800 ]; then g_temp=$_rv; fi
+        fi
     fi
     read_num_val "$ADP"; g_adapter_power=$_rv
     read_num_val "$CPA"; g_cpa_power=$_rv
