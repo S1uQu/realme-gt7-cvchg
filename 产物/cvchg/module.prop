@@ -3,4 +3,5 @@ name=GT7 恒压充电
 version=2026.12.11
 versionCode=20261211
 author=宿曲
-updateJson=
+description=realme GT7 恒压充电：UFCS/PPS 恒压控流 + 智能温控，充电曲线可视化；KernelSU/Magisk 刷入。
+updateJson=https://raw.githubusercontent.com/S1uQu/realme-gt7-cvchg/main/update.json
