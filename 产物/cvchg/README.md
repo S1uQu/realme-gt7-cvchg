@@ -4,7 +4,7 @@
 > `constant_charge_voltage_max` 为准。**首次部署建议先跑 `tools/gt7-recon` 与 `tools/gt7-preflight`
 > 验证钩子与节点**，数值按实机微调。
 
-- **当前版本**：`2026.12.12`（`versionCode=20261212`）
+- **当前版本**：`2026.12.13`（`versionCode=20261213`）
 - **适用环境**：realme GT7（基础版 / 天玑9400+ / KernelSU & Magisk）
 - **工作原理**：用户态 `/proc/oplus-votable` 恒压与闭环温控控制器 + 轻量辅助模块 `cvchg.ko`，不刷分区、不改 `dtbo`、不修改原厂驱动镜像。
 
@@ -43,7 +43,7 @@
 
 ```text
 cvchg/
-├── module.prop         # 模块元信息（2026.12.12 / versionCode=20261212）
+├── module.prop         # 模块元信息（2026.12.13 / versionCode=20261213）
 ├── customize.sh        # 安装权限设置；覆盖升级保留 cvchg.conf 与 logs/
 ├── service.sh          # 开机自启守护（进程表+锁双防双开、日志轮转、charger_wait -> cvchg.sh）
 ├── post-fs-data.sh     # 启动早期清理残留实例、强控节点、锁与瞬态状态文件

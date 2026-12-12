@@ -30,6 +30,14 @@ if [ -n "$_modpath_norm" ] && [ "$_modpath_norm" != "/data/adb/modules/cvchg" ];
     fi
 fi
 
+# --- 一次性迁移：修正 2026.12.12 误引入的 VOTABLE_DIV=2（会把写入电流减半→功率腰斩到 ~30W）---
+_CONF="$MODPATH/cvchg.conf"
+if [ -f "$_CONF" ] && grep -qE '^[[:space:]]*VOTABLE_DIV=2[[:space:]]*$' "$_CONF"; then
+    ui_print "- 迁移配置: VOTABLE_DIV=2 -> 1 (修复功率偏低)"
+    sed -i 's/^[[:space:]]*VOTABLE_DIV=2[[:space:]]*$/VOTABLE_DIV=1/' "$_CONF" 2>/dev/null || \
+        { awk '{ if ($0 ~ /^[[:space:]]*VOTABLE_DIV=2[[:space:]]*$/) print "VOTABLE_DIV=1"; else print }' "$_CONF" > "$_CONF.mig" && mv -f "$_CONF.mig" "$_CONF"; }
+fi
+
 set_perm_recursive "$MODPATH/bin" 0 0 0755 0755
 [ -f "$MODPATH/bin/cvchg.ko" ] && set_perm "$MODPATH/bin/cvchg.ko" 0 0 0644
 [ -d "$MODPATH/lib" ] && set_perm_recursive "$MODPATH/lib" 0 0 0755 0644
