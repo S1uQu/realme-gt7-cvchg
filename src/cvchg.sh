@@ -99,6 +99,7 @@ cap_current=0
 cap_valid=0
 cap_logged=0
 cv_only=0
+cv_only_ramp=0
 cv_unlock_hits=0
 failsafe_hits=0
 failsafe_latched=0
@@ -669,6 +670,7 @@ release_all() {
 
     engaged=0
     cv_only=0
+    cv_only_ramp=0
     cv_unlock_hits=0
     term_hits=0
     drop_lo_since_ms=0
@@ -804,11 +806,17 @@ v_high_ok() {
 }
 set_cv_only() {
     if [ "$cv_only" = "1" ]; then
+        # 插电时已≥SOC_CV_ONLY 的「初始起步期」：让起步目标按普通相位爬升，到 eff_stop 即收回只降不升。
+        # 否则 set_initial_target 给的 2000mA 起步档也会被 adjust=0 封死。
+        if [ "$cv_only_ramp" = "1" ] && { [ "$g_vbat_mv" -ge "$eff_stop" ] || [ "$target_current" -ge "$cap_current" ]; }; then
+            cv_only_ramp=0
+            log "CV_RAMP_END soc=$g_soc vbat=$g_vbat_mv target=$target_current -> no raise"
+        fi
         # 回滞解锁：高电流时端压被 IR 抬高可能过早锁 CV，降流后且 SOC 低于阈值且端压明显回落才解锁
         if [ "$g_soc" -lt "$SOC_CV_ONLY" ] && [ "$g_vbat_mv" -lt $((eff_setpoint - 30)) ]; then
             cv_unlock_hits=$((cv_unlock_hits + 1))
             if [ "$cv_unlock_hits" -ge 10 ]; then
-                cv_only=0; cv_unlock_hits=0
+                cv_only=0; cv_only_ramp=0; cv_unlock_hits=0
                 log "CV_UNLATCH soc=$g_soc < $SOC_CV_ONLY vbat=$g_vbat_mv < $((eff_setpoint - 30)) -> resume raise"
             fi
         else
@@ -818,6 +826,7 @@ set_cv_only() {
     fi
     if [ "$g_soc" -ge "$SOC_CV_ONLY" ] || [ "$g_vbat_mv" -ge "$eff_vbat_cv_only" ]; then
         cv_only=1
+        cv_only_ramp=0
         if [ "$engaged" = "1" ]; then
             if [ "$g_discharging" = "0" ] && [ "$g_ibat_ma" -gt 0 ] && [ "$target_current" -gt "$g_ibat_ma" ]; then
                 target_current=$g_ibat_ma
@@ -1011,23 +1020,25 @@ set_initial_target() {
     else
         target_current=0
     fi
-    if [ "$cv_only" = "0" ]; then
-        if [ "$g_chgtype" = "8" ]; then
-            # 三方 PPS 慢速升压：高 SOC / 高初始端压按实测电流温和起步，杜绝首拍虚高
-            if [ "$g_vbat_mv" -ge 4300 ] || [ "$g_soc" -ge 75 ]; then
-                _pps_init=$(( g_ibat_ma + 500 ))
-                [ "$_pps_init" -lt 1200 ] && _pps_init=1200
-                [ "$_pps_init" -gt 2000 ] && _pps_init=2000
-                [ "$target_current" -lt "$_pps_init" ] && target_current=$_pps_init
-            else
-                [ "$target_current" -lt 1500 ] && target_current=1500
-            fi
+    # 起步目标不能拿插电瞬间的 g_ibat_ma 当锚：高 SOC 插电时 set_cv_only() 已先置 cv_only=1，
+    # 旧 else 分支只保底 300，433mA 的握手小电流会被「只降不升」永久锁死
+    # （2026-12-14 20:01: soc=85 ibat=433 vbat=4329 → target 全程 433 → 2.7W）。
+    # → 不论 cv_only 与否都用同一套正常起步档起锚；cv_only=1 时置 cv_only_ramp=1，让其按
+    #   普通相位爬升，到 eff_stop（或 cap）自动收回「只降不升」。
+    if [ "$g_chgtype" = "8" ]; then
+        # 三方 PPS 慢速升压：高 SOC / 高初始端压按实测电流温和起步，杜绝首拍虚高
+        if [ "$g_vbat_mv" -ge 4300 ] || [ "$g_soc" -ge 75 ]; then
+            _pps_init=$(( g_ibat_ma + 500 ))
+            [ "$_pps_init" -lt 1200 ] && _pps_init=1200
+            [ "$_pps_init" -gt 2000 ] && _pps_init=2000
+            [ "$target_current" -lt "$_pps_init" ] && target_current=$_pps_init
         else
-            [ "$target_current" -lt 2000 ] && target_current=2000
+            [ "$target_current" -lt 1500 ] && target_current=1500
         fi
     else
-        [ "$target_current" -lt 300 ] && [ "$g_vbat_mv" -lt "$eff_setpoint" ] && target_current=300
+        [ "$target_current" -lt 2000 ] && target_current=2000
     fi
+    [ "$cv_only" = "1" ] && cv_only_ramp=1
     [ "$target_current" -gt "$cap_current" ] && target_current=$cap_current
     [ "$target_current" -gt "$ceiling_init" ] && target_current=$ceiling_init
     [ "$target_current" -lt 0 ] && target_current=0
@@ -1089,7 +1100,7 @@ pid_step() {
         fi
         [ "$gauge_stale" = "1" ] && [ "$pps_db" != "1" ] && adjust=0
         [ "$freeze_raise" = "1" ] && adjust=0
-        [ "$cv_only" = "1" ] && adjust=0
+        [ "$cv_only" = "1" ] && [ "$cv_only_ramp" != "1" ] && adjust=0
     fi
     _pid_adjust=$adjust
     if [ "$cv_only" = "1" ] && [ "$target_current" -lt 300 ] && [ "$g_vbat_mv" -lt "$eff_setpoint" ] && [ "$adjust" = "0" ]; then
@@ -1564,6 +1575,7 @@ while true; do
         pid_integral=0
         freeze_raise=1
         cv_only=1
+        cv_only_ramp=0
 
         _fs_instant=$(( FAILSAFE + 25 ))
         [ "$_fs_instant" -gt 4610 ] && _fs_instant=4610
